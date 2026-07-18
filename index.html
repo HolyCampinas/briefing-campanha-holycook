@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Briefing da Campanha — Semana do Cookie em Dobro</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #faf6f0; color: #33241a; line-height: 1.6; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 24px 20px 80px; }
+  header { text-align: center; padding: 40px 16px 28px; }
+  header h1 { font-size: 2.3rem; color: #6b3f1d; letter-spacing: .5px; }
+  header .sub { font-size: 1.05rem; margin-top: 8px; font-weight: 700; }
+  header .sub2 { color: #b8862d; font-size: .9rem; margin-top: 4px; }
+  nav.toc { position: sticky; top: 0; z-index: 8; background: #faf6f0; display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; padding: 10px 4px; margin-bottom: 4px; border-bottom: 2px solid #e8dccc; }
+  nav.toc a { font-size: .82rem; font-weight: 700; color: #6b3f1d; text-decoration: none; background: #fff; border: 1px solid #e8dccc; border-radius: 999px; padding: 7px 14px; white-space: nowrap; }
+  nav.toc a:hover { background: #6b3f1d; color: #fff; border-color: #6b3f1d; }
+  .box { background: #fff; border: 1px solid #e8dccc; border-radius: 14px; padding: 24px 26px; margin: 18px 0; box-shadow: 0 1px 4px rgba(107,63,29,.06); scroll-margin-top: 66px; }
+  .box h2 { color: #6b3f1d; font-size: 1.3rem; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+  .box h2 .n { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 50%; background: #6b3f1d; color: #fff; font-size: .95rem; flex-shrink: 0; }
+  .box p { margin: 8px 0; }
+  .box h3 { color: #b8862d; font-size: 1rem; margin: 18px 0 6px; }
+  .box h3:first-of-type { margin-top: 4px; }
+  .lead { font-size: 1.02rem; }
+  .usotag { display: inline-block; background: #f5ebdf; color: #6b3f1d; border-radius: 8px; padding: 8px 12px; font-size: .88rem; margin-top: 10px; }
+  .promotag { display: inline-block; background: #6b3f1d; color: #fff; border-radius: 8px; padding: 8px 12px; font-size: .88rem; margin-top: 8px; }
+  ul.el { padding-left: 4px; margin: 6px 0 4px; list-style: none; }
+  ul.el li { padding: 6px 0 6px 26px; position: relative; font-size: .95rem; border-bottom: 1px dashed #efe4d5; }
+  ul.el li:last-child { border-bottom: none; }
+  ul.el li::before { content: "🍪"; position: absolute; left: 0; top: 5px; font-size: .85rem; }
+  .callout { background: #fdf3e0; border: 1px solid #ecd4a0; border-radius: 10px; padding: 12px 16px; margin-top: 14px; font-size: .9rem; }
+  .callout b { color: #b8862d; }
+  .callout.alert { background: #fdeceb; border-color: #f0bcb6; }
+  .callout.alert b { color: #c0392b; }
+  .frentetag { display: inline-block; font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: #fff; background: #b8862d; border-radius: 999px; padding: 3px 12px; margin-bottom: 8px; }
+  .jornada { display: flex; flex-wrap: wrap; gap: 8px; align-items: stretch; margin-top: 14px; }
+  .jstep { flex: 1 1 150px; background: #fdf8ee; border: 1px solid #e8dccc; border-radius: 10px; padding: 14px; text-align: center; }
+  .jstep .jnum { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; background: #6b3f1d; color: #fff; font-weight: 700; font-size: .85rem; margin-bottom: 8px; }
+  .jstep .jtitle { font-weight: 700; color: #6b3f1d; font-size: .86rem; margin-bottom: 4px; }
+  .jstep .jdesc { font-size: .76rem; color: #6b5745; }
+  .jarrow { display: flex; align-items: center; justify-content: center; color: #b8862d; font-size: 1.2rem; flex: 0 0 16px; }
+  .linkcard { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; background: #fdf8ee; border: 1px solid #e8dccc; border-radius: 10px; padding: 14px 18px; margin-top: 14px; }
+  .linkcard .lc-text { font-size: .88rem; color: #6b5745; }
+  .linkcard a.lc-btn { flex-shrink: 0; text-decoration: none; font-weight: 700; color: #fff; background: #6b3f1d; padding: 10px 20px; border-radius: 999px; font-size: .85rem; white-space: nowrap; }
+  .linkcard a.lc-btn:hover { background: #b8862d; }
+  .status { display: inline-block; font-size: .74rem; font-weight: 700; border-radius: 999px; padding: 3px 11px; margin-left: 6px; }
+  .status.on { background: #e8f5e9; color: #2e7d32; }
+  .status.wip { background: #fdf3e0; color: #b8862d; }
+  table.cron { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: .88rem; }
+  table.cron th { background: #6b3f1d; color: #fff; padding: 8px 10px; text-align: left; }
+  table.cron td { border: 1px solid #e8dccc; padding: 8px 10px; }
+  table.cron tr:nth-child(even) td { background: #f5ebdf; }
+  table.cron td.num { font-weight: 700; color: #b8862d; text-align: center; width: 34px; }
+  footer { text-align: center; margin-top: 46px; font-size: .85rem; color: #8a6d55; }
+  @media (max-width: 620px) {
+    .jornada { flex-direction: column; }
+    .jarrow { transform: rotate(90deg); }
+    header h1 { font-size: 1.9rem; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>🍪 HOLY COOK</h1>
+  <div class="sub">Briefing da Campanha</div>
+  <div class="sub2">Semana do Cookie em Dobro — visão geral</div>
+</header>
+
+<nav class="toc">
+  <a href="#objetivo">Objetivo</a>
+  <a href="#jornada">Jornada do cliente</a>
+  <a href="#cronograma">Cronograma</a>
+  <a href="#material">Material físico</a>
+  <a href="#videos">Vídeos virais</a>
+  <a href="#experiencia">Experiência na loja</a>
+  <a href="#pendencias">Pendências</a>
+</nav>
+
+<div class="box" id="objetivo">
+  <h2><span class="n">1</span> Objetivo</h2>
+  <p class="lead">Campanha <b>"Semana do Cookie em Dobro"</b>: na compra de 1 cookie, a pessoa ganha um segundo — pra presentear alguém.</p>
+  <div class="promotag">🍪🍪 Mecânica: compre 1 cookie, o segundo é por nossa conta.</div>
+  <p style="margin-top:14px"><b>Objetivo estratégico:</b> converter clientes que hoje só pedem por delivery para irem até a loja física.</p>
+  <p><b>Posicionamento:</b> reforçar a Holy Cook como um lugar de encontro. Não é sobre "cookie barato" — é sobre proporcionar um momento, uma experiência compartilhada com alguém.</p>
+  <div class="callout">🎯 <b>Direção geral:</b> a comunicação não deve soar como desconto ou promoção agressiva. O tom é de convite — "venha viver esse momento com alguém" — não "aproveite a oferta".</div>
+  <p style="margin-top:14px">Essa campanha tem <b>três frentes</b>: um material físico pra distribuir e trazer gente pra loja, uma campanha de vídeos virais com o mesmo objetivo, e um trabalho na própria experiência de loja — pra captar avaliação e fazer o cliente voltar.</p>
+</div>
+
+<div class="box" id="jornada">
+  <h2><span class="n">2</span> Jornada do cliente</h2>
+  <p>Como as três frentes se conectam, do primeiro contato até o cliente voltar pela segunda vez:</p>
+  <div class="jornada">
+    <div class="jstep">
+      <div class="jnum">1</div>
+      <div class="jtitle">Vê o flyer ou um vídeo</div>
+      <div class="jdesc">Material físico nas 3 unidades + vídeos virais nas redes</div>
+    </div>
+    <div class="jarrow">→</div>
+    <div class="jstep">
+      <div class="jnum">2</div>
+      <div class="jtitle">Vai à loja</div>
+      <div class="jdesc">Compra 1 cookie, ganha o 2º (pra presentear)</div>
+    </div>
+    <div class="jarrow">→</div>
+    <div class="jstep">
+      <div class="jnum">3</div>
+      <div class="jtitle">Avalia a experiência</div>
+      <div class="jdesc">Escaneia o QR code da "Tranquila" e gira a roda do brinde</div>
+    </div>
+    <div class="jarrow">→</div>
+    <div class="jstep">
+      <div class="jnum">4</div>
+      <div class="jtitle">Ganha brinde de retorno</div>
+      <div class="jdesc">Cupom pra 2ª visita: bebida ou salgado</div>
+    </div>
+    <div class="jarrow">→</div>
+    <div class="jstep">
+      <div class="jnum">5</div>
+      <div class="jtitle">Volta numa 2ª visita</div>
+      <div class="jdesc">Resgata o brinde — vira cliente recorrente</div>
+    </div>
+  </div>
+</div>
+
+<div class="box" id="cronograma">
+  <h2><span class="n">3</span> Cronograma <span class="status wip">versão original</span></h2>
+  <p>Do briefing pro designer até a análise de fechamento da campanha.</p>
+  <table class="cron">
+    <tr><th>Nº</th><th>Etapa</th><th>Duração</th><th>Início</th><th>Fim</th></tr>
+    <tr><td class="num">1</td><td>Briefing pro designer</td><td>1 dia</td><td>seg 20/07</td><td>seg 20/07</td></tr>
+    <tr><td class="num">2</td><td>Design (fila + execução)</td><td>5 dias</td><td>ter 21/07</td><td>seg 27/07</td></tr>
+    <tr><td class="num">3</td><td>Cotação final + edições</td><td>10 dias</td><td>ter 28/07</td><td>seg 10/08</td></tr>
+    <tr><td class="num">4</td><td>Produção na gráfica</td><td>7 dias</td><td>ter 11/08</td><td>qua 19/08</td></tr>
+    <tr><td class="num">5</td><td>Logística (transporte 3 cidades)</td><td>2 dias</td><td>qui 20/08</td><td>sex 21/08</td></tr>
+    <tr><td class="num">6</td><td>Divulgação (qui + sex)</td><td>2 dias</td><td>qui 27/08</td><td>sex 28/08</td></tr>
+    <tr><td class="num">7</td><td>Campanha na loja (seg a sáb)</td><td>6 dias</td><td>seg 31/08</td><td>sáb 05/09</td></tr>
+    <tr><td class="num">8</td><td>Análise de fechamento</td><td>1 dia</td><td>seg 07/09</td><td>seg 07/09</td></tr>
+  </table>
+  <div class="promotag">📅 D-Day (início da divulgação): quinta 27/08/26</div>
+  <div class="usotag">🏪 Campanha na loja: seg 31/08 a sáb 05/09</div>
+  <div class="usotag">✅ Fechamento: seg 07/09</div>
+</div>
+
+<div class="box" id="material">
+  <span class="frentetag">Frente 1</span>
+  <h2><span class="n">4</span> Material físico <span class="status wip">em briefing com o designer</span></h2>
+  <p>Flyer promocional em formato horizontal com corte especial (faca personalizada), com os mascotes da Holy Cook recortados nas laterais — cada um com uma seta reforçando a mecânica da promoção ("seu cookie é pra você" / "pra presentear a sua pessoa favorita") — e uma área central com a chamada da campanha. Distribuição nas três unidades (Campinas, Piracicaba, Paulínia).</p>
+  <p>O briefing completo de design — especificações físicas, mockup frente/verso, checklist de aprovação — está na página dedicada:</p>
+  <div class="linkcard">
+    <div class="lc-text">📄 Briefing para Designer — Flyer Holy Cook</div>
+    <a class="lc-btn" href="https://holycampinas.github.io/briefing-flyer-holycook/" target="_blank" rel="noopener">Abrir briefing ↗</a>
+  </div>
+</div>
+
+<div class="box" id="videos">
+  <span class="frentetag">Frente 2</span>
+  <h2><span class="n">5</span> Vídeos virais <span class="status on">em execução</span></h2>
+  <p>Produção de conteúdo de entretenimento pra redes sociais, usando o Método dos Vídeos Virais Adaptados: um banco de 58 vídeos virais analisados um a um, adaptando a estrutura (não o conteúdo) pro contexto Holy Cook. Objetivo: levar mais gente pra loja com CAC zero, aumentando as vendas do canal de maior margem.</p>
+  <p>Segue o mesmo mix de objetivos da campanha: crescimento (alcançar quem nunca ouviu falar da marca), confiança (provar que o cookie é bom) e venda (dar um motivo pra comprar hoje) — incluindo vídeos específicos sobre a própria "Semana do Cookie em Dobro".</p>
+  <div class="linkcard">
+    <div class="lc-text">🎬 Briefing — Produção de Conteúdo para Redes Sociais</div>
+    <a class="lc-btn" href="https://holycampinas.github.io/briefing-holy-cookie/" target="_blank" rel="noopener">Abrir briefing ↗</a>
+  </div>
+</div>
+
+<div class="box" id="experiencia">
+  <span class="frentetag">Frente 3</span>
+  <h2><span class="n">5</span> Experiência na loja <span class="status wip">a definir</span></h2>
+  <p>As duas frentes acima trazem gente pra loja. Essa frente cuida do que acontece <b>depois que a pessoa chegou</b>: medir se a experiência foi boa, e dar um motivo concreto pra ela voltar.</p>
+
+  <h3>5.1 Avaliação da experiência — "Tranquila"</h3>
+  <ul class="el">
+    <li><b>Objetivo:</b> capturar uma nota de satisfação da experiência do cliente na loja.</li>
+    <li><b>Ferramenta:</b> "Tranquila" — o cliente escaneia um QR code disponível na loja.</li>
+    <li><b>Mecânica:</b> ao escanear, cai numa "roda do brinde" (roleta de prêmios) — o giro está associado à avaliação da experiência.</li>
+  </ul>
+  <div class="callout alert">❓ <b>A definir:</b> "Tranquila" é uma ferramenta/plataforma já existente pra integrar, ou algo a construir do zero? Qual a relação exata entre dar a nota e girar a roda (avalia pra girar, ou gira e depois avalia)? Quais são os prêmios da roda e qual o custo/frequência deles?</div>
+
+  <h3>5.2 Brinde de retorno (2ª visita)</h3>
+  <ul class="el">
+    <li><b>Quando:</b> ao finalizar a compra dentro da promoção "Semana do Cookie em Dobro" (compra 1 cookie, ganha o 2º).</li>
+    <li><b>O que:</b> além do 2º cookie já incluso na promoção, a loja dá um brinde <b>pra próxima visita</b> — um incentivo de retorno.</li>
+    <li><b>Na 2ª visita, a pessoa escolhe:</b> uma bebida de baixo custo (ex.: milkshake) ou um dos salgados da loja.</li>
+  </ul>
+  <div class="callout alert">❓ <b>A definir:</b> como o brinde de retorno é entregue e resgatado (cupom físico, código por WhatsApp, cartão fidelidade)? Qual o prazo de validade? Isso é o mesmo canal/ferramenta da "Tranquila", ou é separado?</div>
+</div>
+
+<div class="box" id="pendencias">
+  <h2><span class="n">6</span> Pendências gerais</h2>
+  <ul class="el">
+    <li>Definir a ferramenta "Tranquila" (existente ou a construir) e a mecânica exata da roda do brinde.</li>
+    <li>Definir prêmios da roda de avaliação.</li>
+    <li>Definir mecanismo de entrega/resgate do brinde de retorno (bebida ou salgado) e sua validade.</li>
+    <li>Confirmar com a gráfica a impressão do verso do flyer (detalhe já em aberto no briefing de design).</li>
+    <li>Definir o mascote oficial da Holy Cook (detalhe já em aberto no briefing de design).</li>
+  </ul>
+</div>
+
+<footer>
+  Holy Cook · Briefing da campanha — documento vivo, sujeito a ajustes.
+</footer>
+
+</div>
+</body>
+</html>
