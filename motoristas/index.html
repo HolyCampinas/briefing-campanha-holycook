@@ -74,6 +74,15 @@
   .col .tag.alt { color: #b8862d; }
   .col ul { margin: 8px 0 0 18px; font-size: .86rem; }
   .col ul li { margin-bottom: 4px; }
+  .custotab td.tot { font-weight: 700; background: #f5ebdf !important; color: #6b3f1d; }
+  .custotab td.plus { color: #8a6d55; }
+  .flag { display: inline-block; font-size: .8rem; font-weight: 700; border-radius: 8px; padding: 8px 12px; margin-top: 10px; }
+  .flag.ok { background: #e8f5e9; color: #2e7d32; }
+  .flag.bad { background: #fdeceb; color: #c0392b; }
+  .grupo { margin-top: 16px; padding-top: 14px; border-top: 1px dashed #e0cfb8; }
+  .grupo:first-of-type { margin-top: 0; padding-top: 0; border-top: none; }
+  .grupo .gtit { font-size: .74rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: #b8862d; margin-bottom: 8px; }
+  .rcard.neg .rvalue { color: #c0392b; }
   .backlink { display: inline-block; font-size: .82rem; font-weight: 700; color: #6b3f1d; text-decoration: none; margin-bottom: 6px; }
   .backlink:hover { color: #b8862d; }
   footer { text-align: center; margin-top: 46px; font-size: .85rem; color: #8a6d55; }
@@ -97,15 +106,18 @@
 <nav class="toc">
   <a href="#ideia">A ideia</a>
   <a href="#fluxo">Como funciona</a>
+  <a href="#custo">Custo do cookie</a>
   <a href="#numeros">Números</a>
+  <a href="#ranking">Ranking de ganhos</a>
+  <a href="#indicacao">Indicação e prêmios</a>
   <a href="#modelo">Modelo de venda</a>
-  <a href="#kit">Kit do motorista</a>
+  <a href="#kit">Kit</a>
   <a href="#operacao">Operação</a>
   <a href="#recrutamento">Recrutamento</a>
-  <a href="#regras">Regras do parceiro</a>
+  <a href="#regras">Regras</a>
   <a href="#riscos">Riscos</a>
   <a href="#piloto">Piloto</a>
-  <a href="#decisoes">Decisões em aberto</a>
+  <a href="#decisoes">Decisões</a>
 </nav>
 
 <div class="box" id="ideia">
@@ -119,7 +131,7 @@
     <li><b>Alcance com CAC zero:</b> cada corrida é uma degustação paga. Gente que nunca ouviu falar da marca prova o cookie sem a gente gastar um centavo em mídia.</li>
     <li><b>Capilaridade sem ponto novo:</b> dezenas de "vitrines" circulando por Campinas, Piracicaba e Paulínia — sem aluguel, sem funcionário, sem obra.</li>
     <li><b>Volume de produção:</b> ocupa capacidade ociosa da cozinha e melhora a diluição do custo fixo, mesmo sem margem no produto em si.</li>
-    <li><b>Porta de entrada para a loja:</b> quem prova no carro é um cliente potencial das lojas e do delivery — desde que a embalagem leve ele até lá (ver <a href="#operacao">§6.4</a>).</li>
+    <li><b>Porta de entrada para a loja:</b> quem prova no carro é um cliente potencial das lojas e do delivery — desde que a embalagem leve ele até lá (ver <a href="#indicacao">§6</a> e <a href="#operacao">§9.4</a>).</li>
   </ul>
 
   <h3>Por que faz sentido para o motorista</h3>
@@ -169,35 +181,104 @@
   <div class="callout ok">💡 <b>O dinheiro é simples de propósito:</b> a Holy Cook recebe uma vez só, na retirada. O que acontece dentro do carro é problema (e lucro) do motorista. Sem acerto de contas, sem cobrança, sem inadimplência.</div>
 </div>
 
-<div class="box" id="numeros">
-  <h2><span class="n">3</span> Números <span class="status wip">valores de exemplo</span></h2>
-  <p>Simulação com o cookie de Nutella a <b>R$ 18,90</b> (preço de loja) e custo de repasse de <b>R$ 10,00</b>. Ajuste os campos para testar outros cenários — os valores dos cartões e da tabela recalculam sozinhos.</p>
+<div class="box" id="custo">
+  <h2><span class="n">3</span> Estrutura de custo do cookie <span class="status wip">estimativa a validar</span></h2>
+  <p class="lead">Tudo neste briefing depende deste número. Ele separa <b>dois custos diferentes</b> que costumam ser confundidos — e a diferença entre eles é o que decide se a promoção de indicação dá lucro ou prejuízo.</p>
 
   <div class="calc">
-    <div class="fields">
-      <div class="field">
-        <label for="pv">Preço de venda (R$)</label>
-        <input type="number" id="pv" value="18.90" min="0" step="0.10">
-      </div>
-      <div class="field">
-        <label for="pc">Custo de repasse (R$)</label>
-        <input type="number" id="pc" value="10.00" min="0" step="0.10">
-      </div>
-      <div class="field">
-        <label for="cd">Cookies por dia</label>
-        <input type="number" id="cd" value="10" min="0" step="1">
-      </div>
-      <div class="field">
-        <label for="dm">Dias por mês</label>
-        <input type="number" id="dm" value="26" min="0" step="1">
-      </div>
-      <div class="field">
-        <label for="nm">Nº de motoristas</label>
-        <input type="number" id="nm" value="10" min="0" step="1">
+    <div class="grupo">
+      <div class="gtit">Componentes de custo — edite com os números reais da produção</div>
+      <div class="fields">
+        <div class="field">
+          <label for="ing">Ingredientes (R$)</label>
+          <input type="number" id="ing" value="5.20" min="0" step="0.10">
+        </div>
+        <div class="field">
+          <label for="emb">Embalagem + rótulo (R$)</label>
+          <input type="number" id="emb" value="0.80" min="0" step="0.10">
+        </div>
+        <div class="field">
+          <label for="mo">Mão de obra + fixo (R$)</label>
+          <input type="number" id="mo" value="4.00" min="0" step="0.10">
+        </div>
+        <div class="field">
+          <label for="pv">Preço de loja (R$)</label>
+          <input type="number" id="pv" value="18.90" min="0" step="0.10">
+        </div>
+        <div class="field">
+          <label for="pc">Repasse ao motorista (R$)</label>
+          <input type="number" id="pc" value="10.00" min="0" step="0.10">
+        </div>
       </div>
     </div>
 
-    <h3 style="margin-top:18px">Para o motorista</h3>
+    <div class="results">
+      <div class="rcard">
+        <div class="rlabel">Custo marginal</div>
+        <div class="rvalue" id="c-marg">R$ 6,00</div>
+        <div class="rnote">o que sai do caixa a cada cookie extra</div>
+      </div>
+      <div class="rcard">
+        <div class="rlabel">Custo carregado</div>
+        <div class="rvalue" id="c-carr">R$ 10,00</div>
+        <div class="rnote">com mão de obra e rateio de fixo</div>
+      </div>
+      <div class="rcard hl">
+        <div class="rlabel">Contribuição por cookie</div>
+        <div class="rvalue" id="c-contrib">R$ 4,00</div>
+        <div class="rnote">repasse − custo marginal</div>
+      </div>
+      <div class="rcard">
+        <div class="rlabel">Margem na loja</div>
+        <div class="rvalue" id="c-margloja">R$ 8,90</div>
+        <div class="rnote" id="c-margljpct">47% sobre o preço de loja</div>
+      </div>
+    </div>
+    <div id="c-flag" class="flag ok">✅ O repasse cobre o custo carregado — o canal é neutro no resultado.</div>
+  </div>
+
+  <h3>Composição</h3>
+  <div class="tablewrap">
+    <table class="cron custotab" id="tabela-custo">
+      <tr><th>Componente</th><th>Valor</th><th>O que é</th></tr>
+    </table>
+  </div>
+
+  <div class="callout alert">⚠️ <b>Estes são valores estimados, não o CMV da Holy Cook.</b> Não tenho acesso ao custo real de produção de vocês — os ingredientes foram estimados para um cookie recheado de ~110g com preço de loja de R$ 18,90. <b>O primeiro passo é a produção preencher os três primeiros campos acima com os números reais.</b> Todo o resto da página recalcula sozinho.</div>
+
+  <h3>Por que separar custo marginal de custo carregado</h3>
+  <ul class="el">
+    <li><b>Custo marginal (R$ 6,00):</b> ingrediente + embalagem. É o dinheiro que sai do caixa para assar mais um cookie, com a cozinha já ligada e o padeiro já pago.</li>
+    <li><b>Custo carregado (R$ 10,00):</b> soma mão de obra e rateio de custo fixo. É o custo contábil "cheio" de cada unidade.</li>
+    <li><b>Onde isso importa:</b> o cookie que você <b>dá de graça</b> na promoção de indicação custa <b>R$ 6,00</b>, não R$ 10,00 — porque o fixo daquele dia já está pago pelo cookie que foi vendido. Usar o número errado aqui faz a promoção parecer inviável quando ela não é.</li>
+  </ul>
+  <div class="callout">📌 <b>Limite dessa lógica:</b> mão de obra só é custo fixo enquanto o volume couber na capacidade ociosa da cozinha. Se o projeto exigir hora extra ou mais um padeiro, ela vira custo variável e o custo marginal sobe. Vale definir a partir de quantos cookies/dia isso acontece.</div>
+</div>
+
+<div class="box" id="numeros">
+  <h2><span class="n">4</span> Números do canal</h2>
+  <p>Simulação a partir dos custos acima. Ajuste volume e número de motoristas — todos os cartões, tabelas e o programa de indicação recalculam juntos.</p>
+
+  <div class="calc">
+    <div class="grupo">
+      <div class="gtit">Volume</div>
+      <div class="fields">
+        <div class="field">
+          <label for="cd">Cookies por dia</label>
+          <input type="number" id="cd" value="10" min="0" step="1">
+        </div>
+        <div class="field">
+          <label for="dm">Dias por mês</label>
+          <input type="number" id="dm" value="26" min="0" step="1">
+        </div>
+        <div class="field">
+          <label for="nm">Nº de motoristas</label>
+          <input type="number" id="nm" value="10" min="0" step="1">
+        </div>
+      </div>
+    </div>
+
+    <h3 style="margin-top:18px">Por motorista</h3>
     <div class="results">
       <div class="rcard">
         <div class="rlabel">Ganho por cookie</div>
@@ -228,39 +309,181 @@
         <div class="rvalue" id="h-qtd">2.600</div>
         <div class="rnote">volume adicional de produção</div>
       </div>
-      <div class="rcard hl">
+      <div class="rcard">
         <div class="rlabel">Faturamento / mês</div>
         <div class="rvalue" id="h-fat">R$ 26.000,00</div>
-        <div class="rnote">a preço de custo — margem zero por desenho</div>
+        <div class="rnote">a preço de repasse</div>
+      </div>
+      <div class="rcard hl">
+        <div class="rlabel">Contribuição marginal / mês</div>
+        <div class="rvalue" id="h-contrib">R$ 10.400,00</div>
+        <div class="rnote">sobra de caixa com a cozinha já rodando</div>
       </div>
       <div class="rcard">
         <div class="rlabel">Pessoas alcançadas</div>
         <div class="rvalue" id="h-pes">2.600</div>
         <div class="rnote">degustações pagas, CAC zero</div>
       </div>
+    </div>
+  </div>
+
+  <div class="callout ok">💡 <b>O projeto não é "margem zero" de verdade.</b> No papel o repasse empata com o custo carregado. Mas se a produção couber na capacidade que já existe, cada cookie deixa <b id="txt-contrib">R$ 4,00</b> de contribuição real no caixa — <b id="txt-contribmes">R$ 10.400,00</b> por mês no cenário simulado, que ajuda a pagar o fixo que você já tem. É isso que justifica o projeto mesmo sem "lucro" no produto.</div>
+</div>
+
+<div class="box" id="ranking">
+  <h2><span class="n">5</span> Ranking de ganhos do motorista</h2>
+  <p>Projeção mensal por perfil de dedicação, do motorista que só testa ao que leva a sério. Inclui a margem da revenda, o bônus por indicação e o efeito de ganhar o prêmio do ranking.</p>
+  <div class="tablewrap">
+    <table class="cron" id="tabela-ranking">
+      <tr>
+        <th>Perfil</th><th>Cookies/dia</th><th>Cookies/mês</th>
+        <th>Margem da revenda</th><th>Bônus indicação</th><th>Total no mês</th><th>Com 1º lugar</th>
+      </tr>
+    </table>
+  </div>
+  <div class="usotag">📌 Bônus e prêmios vêm do programa de indicação (§6)</div>
+  <div class="usotag">📌 "Com 1º lugar" soma o prêmio do ranking mensal</div>
+
+  <div class="callout">🎯 <b>O número que recruta é o do perfil "Dedicado":</b> cerca de R$ 2,3 mil por mês vendendo 10 cookies por dia. Para um motorista de app isso costuma representar um aumento relevante sobre o líquido dele — dinheiro suficiente para ele tratar o projeto como parte da rotina, e não como enfeite no carro.</div>
+  <div class="callout alert">⚠️ <b>Não comunicar o topo da tabela no recrutamento.</b> Vender 20 cookies/dia exige oferecer para quase todo passageiro e converter muito bem. Prometer o cenário "Top" e entregar o "Iniciante" queima o parceiro e a marca. <b>Comunique 5 a 10 por dia</b> e deixe o resto ser surpresa boa.</div>
+</div>
+
+<div class="box" id="indicacao">
+  <h2><span class="n">6</span> Programa de indicação e premiação <span class="status new">a validar</span></h2>
+  <p class="lead">Além de vender, o motorista entrega um <b>voucher "compre 1, leve 2"</b> para o passageiro usar na loja. Cada voucher resgatado vira ponto para ele — e quem tiver mais pontos no período leva prêmio em dinheiro.</p>
+
+  <h3>9.1 Mecânica</h3>
+  <div class="jornada">
+    <div class="jstep">
+      <div class="jnum">1</div>
+      <div class="jtitle">Motorista entrega o voucher</div>
+      <div class="jdesc">Vai junto com o cookie vendido, com o código dele</div>
+    </div>
+    <div class="jarrow">→</div>
+    <div class="jstep">
+      <div class="jnum">2</div>
+      <div class="jtitle">Passageiro vai à loja</div>
+      <div class="jdesc">Compra 1 cookie e leva 2</div>
+    </div>
+    <div class="jarrow">→</div>
+    <div class="jstep">
+      <div class="jnum">3</div>
+      <div class="jtitle">Loja registra o código</div>
+      <div class="jdesc">O ponto só existe quando o voucher é resgatado</div>
+    </div>
+    <div class="jarrow">→</div>
+    <div class="jstep">
+      <div class="jnum">4</div>
+      <div class="jtitle">Motorista pontua</div>
+      <div class="jdesc">1 ponto + bônus em dinheiro por resgate</div>
+    </div>
+    <div class="jarrow">→</div>
+    <div class="jstep">
+      <div class="jnum">5</div>
+      <div class="jtitle">Ranking do mês</div>
+      <div class="jdesc">Top 3 levam prêmio em dinheiro</div>
+    </div>
+  </div>
+  <div class="callout ok">🔒 <b>Regra que protege o programa:</b> o ponto conta no <b>resgate</b>, nunca na entrega. Se contasse na entrega, o motorista maximizaria distribuindo panfleto no farol — e você pagaria por indicação que não virou cliente. Contando no resgate, ele só ganha quando alguém realmente foi à loja e comprou.</div>
+
+  <h3>9.2 Quanto custa</h3>
+  <div class="calc">
+    <div class="grupo">
+      <div class="gtit">Parâmetros do programa</div>
+      <div class="fields">
+        <div class="field">
+          <label for="tx">Taxa de resgate (%)</label>
+          <input type="number" id="tx" value="10" min="0" max="100" step="1">
+        </div>
+        <div class="field">
+          <label for="bn">Bônus por resgate (R$)</label>
+          <input type="number" id="bn" value="1.00" min="0" step="0.50">
+        </div>
+        <div class="field">
+          <label for="p1">1º lugar (R$)</label>
+          <input type="number" id="p1" value="500" min="0" step="50">
+        </div>
+        <div class="field">
+          <label for="p2">2º lugar (R$)</label>
+          <input type="number" id="p2" value="300" min="0" step="50">
+        </div>
+        <div class="field">
+          <label for="p3">3º lugar (R$)</label>
+          <input type="number" id="p3" value="250" min="0" step="50">
+        </div>
+      </div>
+    </div>
+
+    <div class="results">
       <div class="rcard">
-        <div class="rlabel">Novos clientes (a 10%)</div>
-        <div class="rvalue" id="h-conv">260</div>
-        <div class="rnote">se 1 em 10 for à loja ou pedir delivery</div>
+        <div class="rlabel">Vouchers entregues / mês</div>
+        <div class="rvalue" id="v-dist">2.600</div>
+        <div class="rnote">1 por cookie vendido</div>
+      </div>
+      <div class="rcard hl">
+        <div class="rlabel">Resgates / mês</div>
+        <div class="rvalue" id="v-resg">260</div>
+        <div class="rnote">clientes novos dentro da loja</div>
+      </div>
+      <div class="rcard">
+        <div class="rlabel">Receita gerada</div>
+        <div class="rvalue" id="v-rec">R$ 4.914,00</div>
+        <div class="rnote">só o cookie pago, sem o resto do pedido</div>
+      </div>
+      <div class="rcard">
+        <div class="rlabel">Custo dos cookies grátis</div>
+        <div class="rvalue" id="v-gratis">R$ 1.560,00</div>
+        <div class="rnote">a custo marginal</div>
+      </div>
+    </div>
+    <div class="results">
+      <div class="rcard">
+        <div class="rlabel">Bônus aos motoristas</div>
+        <div class="rvalue" id="v-bonus">R$ 260,00</div>
+        <div class="rnote">variável, por resgate</div>
+      </div>
+      <div class="rcard">
+        <div class="rlabel">Prêmios do ranking</div>
+        <div class="rvalue" id="v-premios">R$ 1.050,00</div>
+        <div class="rnote">custo fixo do período</div>
+      </div>
+      <div class="rcard hl">
+        <div class="rlabel">Resultado do programa</div>
+        <div class="rvalue" id="v-result">R$ 484,00</div>
+        <div class="rnote" id="v-resultnote">receita − todos os custos</div>
+      </div>
+      <div class="rcard">
+        <div class="rlabel">Custo por cliente novo</div>
+        <div class="rvalue" id="v-cac">R$ 11,04</div>
+        <div class="rnote">cookie grátis + bônus + rateio do prêmio</div>
       </div>
     </div>
   </div>
 
-  <h3>Cenários por motorista</h3>
+  <h3>9.3 Custo por voucher resgatado</h3>
   <div class="tablewrap">
-    <table class="cron" id="tabela-cenarios">
-      <tr><th>Cookies/dia</th><th>Ganho/dia</th><th>Ganho/mês</th><th>Custo do lote</th><th>Volume p/ Holy Cook</th></tr>
+    <table class="cron custotab" id="tabela-voucher">
+      <tr><th>Linha</th><th>Valor</th><th>Observação</th></tr>
     </table>
   </div>
-  <div class="usotag">📌 Base: 26 dias trabalhados por mês</div>
-  <div class="usotag">📌 Ganho do motorista = preço de venda − custo de repasse</div>
 
-  <div class="callout">🎯 <b>Leitura do cenário base (10 cookies/dia):</b> o motorista tira cerca de R$ 2,3 mil por mês vendendo dois cookies a cada três corridas — dinheiro relevante o suficiente para ele levar o projeto a sério e não abandonar na primeira semana. É esse número que sustenta o recrutamento.</div>
-  <div class="callout alert">⚠️ <b>Cuidado com o cenário de 20/dia:</b> vender 20 cookies por dia exige oferecer para praticamente todo passageiro e converter muito bem. Para o recrutamento, comunicar <b>5 a 10 por dia</b> como expectativa realista. Prometer R$ 4,6 mil e entregar R$ 1,1 mil queima o parceiro e a marca.</div>
+  <div class="callout" id="callout-programa">💡 <b>Leitura:</b> no cenário simulado o programa se paga e ainda sobra caixa — ou seja, os clientes novos saem de graça. O cookie oferecido é o custo de aquisição, e o cookie pago na mesma visita já o cobre.</div>
+
+  <div class="callout alert">⚠️ <b>O prêmio fixo é o ponto frágil.</b> Os R$ 1.050 do pódio saem do bolso independentemente de haver 10 ou 300 resgates no mês. Com poucos motoristas ou taxa de resgate baixa, o rateio do prêmio por cliente novo dispara e o programa fica no vermelho — teste isso baixando a taxa de resgate para 3% no simulador. <b>Solução:</b> só ligar o ranking com massa crítica, ou escalonar o prêmio pelo volume total (ex.: pódio de R$ 250/150/100 abaixo de 150 resgates no mês, e R$ 500/300/250 acima).</div>
+
+  <h3>9.4 Regras sugeridas do ranking</h3>
+  <ul class="el">
+    <li><b>Período:</b> mensal, do dia 1 ao último dia. Ciclo curto o suficiente para o motorista sentir que dá para virar o jogo.</li>
+    <li><b>Pontuação:</b> 1 ponto por voucher resgatado, registrado no caixa pelo código do motorista.</li>
+    <li><b>Mínimo para concorrer:</b> exigir um piso (ex.: 10 resgates) — evita alguém levar R$ 500 com 3 indicações num mês fraco.</li>
+    <li><b>Desempate:</b> quem atingiu a pontuação primeiro.</li>
+    <li><b>Divulgação:</b> ranking parcial no grupo de WhatsApp toda semana. É o que faz o programa funcionar — ranking que ninguém vê não motiva ninguém.</li>
+    <li><b>Alternativa ao bônus em dinheiro:</b> creditar o bônus como desconto na próxima retirada de lote. Custa o mesmo no papel, mas volta como venda e prende o motorista no ciclo de reposição.</li>
+  </ul>
 </div>
 
 <div class="box" id="modelo">
-  <h2><span class="n">4</span> Modelo de venda: à vista ou consignado</h2>
+  <h2><span class="n">7</span> Modelo de venda: à vista ou consignado</h2>
   <p>A decisão mais importante do projeto depois do preço. As duas opções:</p>
   <div class="cols">
     <div class="col">
@@ -288,7 +511,7 @@
 </div>
 
 <div class="box" id="kit">
-  <h2><span class="n">5</span> Kit do motorista parceiro</h2>
+  <h2><span class="n">8</span> Kit do motorista parceiro</h2>
   <p>O que o motorista precisa receber para a venda acontecer sem ele ter que explicar nada. Ele está dirigindo — a venda tem que se vender sozinha.</p>
   <ul class="el">
     <li><b>Expositor / caixa de transporte:</b> mantém o cookie apresentável e protegido do calor do carro. Precisa caber no banco do carona ou no console.</li>
@@ -296,22 +519,22 @@
     <li><b>QR de pagamento do motorista:</b> Pix dele, impresso e plastificado. Sem digitar chave, sem troco.</li>
     <li><b>Adesivo de vidro:</b> "Aqui tem Holy Cook" — mídia externa de graça, circulando pela cidade.</li>
     <li><b>Guia rápido (1 página):</b> como oferecer, como conservar, prazo de validade, como repor.</li>
-    <li><b>Embalagem individual com rótulo e QR:</b> item obrigatório — ver <a href="#operacao">§6</a> e <a href="#riscos">§9</a>.</li>
+    <li><b>Embalagem individual com rótulo e QR:</b> item obrigatório — ver <a href="#operacao">§9</a> e <a href="#riscos">§12</a>.</li>
   </ul>
   <div class="callout">🎨 <b>Depende de design:</b> plaquinha, adesivo e rótulo entram na mesma fila do designer que já atende o flyer da campanha. Vale avaliar se sai no mesmo pedido de gráfica, para diluir custo de produção.</div>
 </div>
 
 <div class="box" id="operacao">
-  <h2><span class="n">6</span> Operação e logística</h2>
+  <h2><span class="n">9</span> Operação e logística</h2>
 
-  <h3>6.1 Retirada e reposição</h3>
+  <h3>9.1 Retirada e reposição</h3>
   <ul class="el">
     <li>Retirada na loja da unidade mais próxima, em horário definido (sugestão: início da manhã, com o cookie do dia).</li>
     <li>Lotes pequenos e frequentes: melhor 10 cookies três vezes por semana do que 30 de uma vez.</li>
     <li>Aviso de reposição pelo grupo de WhatsApp dos parceiros.</li>
   </ul>
 
-  <h3>6.2 Validade e conservação</h3>
+  <h3>9.2 Validade e conservação</h3>
   <ul class="el">
     <li>Carro fechado no sol de Campinas passa de 50 °C. Cookie com recheio de Nutella derrete, deforma e a apresentação vai junto.</li>
     <li>Definir com a produção a <b>validade real</b> do cookie embalado e o comportamento dele no calor.</li>
@@ -319,21 +542,21 @@
     <li>Avaliar bolsa térmica no kit — pode ser a diferença entre o projeto funcionar e virar reclamação.</li>
   </ul>
 
-  <h3>6.3 Rotulagem e formalização</h3>
+  <h3>9.3 Rotulagem e formalização</h3>
   <ul class="el">
     <li>O cookie sai da loja embalado, com rótulo: denominação, ingredientes, alergênicos, lote, validade e CNPJ do fabricante.</li>
     <li>A venda da Holy Cook para o motorista é uma <b>venda para revenda</b> — precisa de definição fiscal (qual nota, qual regime).</li>
     <li>Validar com o contador e com a vigilância sanitária o enquadramento de um terceiro revendendo produto embalado da marca.</li>
   </ul>
 
-  <h3>6.4 Conversão para a loja</h3>
+  <h3>9.4 Conversão para a loja</h3>
   <ul class="el">
     <li>Toda embalagem leva um QR que abre o delivery ou o mapa das três unidades.</li>
     <li>Sugestão: cupom de primeira compra atrelado ao QR — assim dá para <b>medir</b> quantos passageiros viraram clientes.</li>
     <li>É a única forma de provar o retorno de um projeto que, por desenho, não tem margem no produto.</li>
   </ul>
 
-  <h3>6.5 Controle</h3>
+  <h3>9.5 Controle</h3>
   <ul class="el">
     <li>Planilha simples: motorista, data, quantidade retirada, valor pago, unidade.</li>
     <li>Métrica-chave: <b>quantos motoristas repõem</b> (quem repõe está vendendo) e quantos somem depois do primeiro lote.</li>
@@ -342,7 +565,7 @@
 </div>
 
 <div class="box" id="recrutamento">
-  <h2><span class="n">7</span> Recrutamento de motoristas</h2>
+  <h2><span class="n">10</span> Recrutamento de motoristas</h2>
   <p>Onde encontrar os primeiros parceiros, do mais barato para o mais caro:</p>
   <ul class="el">
     <li><b>Nos próprios clientes:</b> perguntar no balcão e no delivery quem é motorista de app. Já conhece o produto, já gosta — é o melhor parceiro possível.</li>
@@ -355,7 +578,7 @@
 </div>
 
 <div class="box" id="regras">
-  <h2><span class="n">8</span> Regras do parceiro</h2>
+  <h2><span class="n">11</span> Regras do parceiro</h2>
   <p>Pouquíssimas regras, mas inegociáveis — são elas que protegem a marca dentro de um carro que não é nosso.</p>
   <ul class="el">
     <li><b>Preço fixo:</b> vende exatamente pelo preço de loja. Nem mais caro (o passageiro se sente enganado), nem mais barato (canibaliza a loja e desvaloriza o produto).</li>
@@ -369,7 +592,7 @@
 </div>
 
 <div class="box" id="riscos">
-  <h2><span class="n">9</span> Riscos e pontos de atenção</h2>
+  <h2><span class="n">12</span> Riscos e pontos de atenção</h2>
   <div class="tablewrap">
     <table class="cron">
       <tr><th>Risco</th><th>Impacto</th><th>Como reduzir</th></tr>
@@ -404,6 +627,16 @@
         <td class="dest">Alinhar com contador antes do piloto, não depois</td>
       </tr>
       <tr>
+        <td>Voucher resgatado sem indicação real</td>
+        <td>Você paga bônus e prêmio por cliente que já era seu</td>
+        <td class="dest">Voucher numerado por motorista e registro do código no caixa</td>
+      </tr>
+      <tr>
+        <td>Pódio fixo com poucos resgates no mês</td>
+        <td>Prêmio não se dilui e o programa fecha no vermelho</td>
+        <td class="dest">Pódio escalonado por volume + piso de elegibilidade</td>
+      </tr>
+      <tr>
         <td>Projeto sem margem e sem métrica de retorno</td>
         <td>Consome cozinha e gestão sem resultado comprovável</td>
         <td class="dest">QR com cupom rastreável na embalagem desde o dia 1</td>
@@ -413,7 +646,7 @@
 </div>
 
 <div class="box" id="piloto">
-  <h2><span class="n">10</span> Piloto sugerido</h2>
+  <h2><span class="n">13</span> Piloto sugerido</h2>
   <p>Antes de montar operação, testar a premissa com o menor custo possível: <b>o passageiro compra cookie dentro do carro?</b></p>
   <div class="tablewrap">
     <table class="cron">
@@ -432,17 +665,22 @@
 </div>
 
 <div class="box" id="decisoes">
-  <h2><span class="n">11</span> Decisões em aberto</h2>
+  <h2><span class="n">14</span> Decisões em aberto</h2>
   <p>O que precisa de definição sua antes do briefing virar execução:</p>
   <ul class="el">
     <li><b>Preço de repasse:</b> qual o CMV real do cookie? O valor de R$ 10,00 cobre ingredientes, embalagem, mão de obra e perda — ou está abaixo?</li>
-    <li><b>À vista ou consignado?</b> (ver <a href="#modelo">§4</a> — recomendação: à vista, com o 1º lote consignado).</li>
+    <li><b>À vista ou consignado?</b> (ver <a href="#modelo">§7</a> — recomendação: à vista, com o 1º lote consignado).</li>
     <li><b>Quais sabores entram?</b> Só os que aguentam calor e transporte, ou o catálogo inteiro?</li>
     <li><b>Quantos motoristas no piloto</b> e em qual unidade?</li>
     <li><b>Quem gerencia?</b> Cadastro, grupo de WhatsApp, reposição e planilha precisam de um dono.</li>
     <li><b>Existe termo de adesão?</b> Documento simples deixando claro que não há vínculo empregatício.</li>
     <li><b>O motorista ganha algo além da margem?</b> Ex.: cookie grátis por lote vendido, ou bônus por indicação de outro motorista.</li>
     <li><b>Como medir a conversão para a loja?</b> Cupom rastreável no QR da embalagem — sim ou não?</li>
+    <li><b>Qual taxa de resgate assumir?</b> Usei 10% como base. Abaixo de ~5% o programa de premiação fica no vermelho — o piloto precisa medir isso antes de fixar o pódio.</li>
+    <li><b>O pódio é fixo ou escalonado?</b> R$ 500/300/250 saem do caixa mesmo num mês fraco (ver <a href="#indicacao">§6.2</a>).</li>
+    <li><b>Piso para concorrer ao prêmio</b> — quantos resgates no mínimo?</li>
+    <li><b>Bônus em dinheiro ou em crédito de lote?</b> Crédito custa o mesmo e volta como venda.</li>
+    <li><b>Quem registra o resgate no caixa</b> e como o código do motorista é lido sem travar a fila?</li>
   </ul>
 </div>
 
@@ -456,54 +694,157 @@
 <script>
 (function () {
   var brl = function (v) {
-    return 'R$ ' + v.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    var neg = v < 0;
+    var t = 'R$ ' + Math.abs(v).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    return neg ? '- ' + t : t;
   };
-  var int = function (v) {
-    return Math.round(v).toLocaleString('pt-BR');
-  };
+  var int = function (v) { return Math.round(v).toLocaleString('pt-BR'); };
+  var pctTxt = function (a, b) { return b > 0 ? Math.round((a / b) * 100) + '%' : '—'; };
   var num = function (id) {
     var v = parseFloat(document.getElementById(id).value);
     return isNaN(v) || v < 0 ? 0 : v;
   };
   var set = function (id, txt) {
-    document.getElementById(id).textContent = txt;
+    var el = document.getElementById(id);
+    if (el) { el.textContent = txt; }
   };
+  var fillTable = function (id, rows) {
+    var t = document.getElementById(id);
+    while (t.rows.length > 1) { t.deleteRow(1); }
+    rows.forEach(function (cells) {
+      t.insertRow(-1).innerHTML = cells.join('');
+    });
+  };
+  var td = function (v, cls) { return '<td' + (cls ? ' class="' + cls + '"' : '') + '>' + v + '</td>'; };
 
-  var CENARIOS = [5, 10, 15, 20];
+  var PERFIS = [
+    [3,  'Testando'],
+    [5,  'Iniciante'],
+    [8,  'Consistente'],
+    [10, 'Dedicado'],
+    [15, 'Focado'],
+    [20, 'Top']
+  ];
 
   function render() {
-    var pv = num('pv'), pc = num('pc'), cd = num('cd'), dm = num('dm'), nm = num('nm');
-    var unit = pv - pc;
-    var mesQtd = cd * dm;
+    // --- custos ---
+    var ing = num('ing'), emb = num('emb'), mo = num('mo'), pv = num('pv'), pc = num('pc');
+    var custoMarg = ing + emb;
+    var custoCarr = custoMarg + mo;
+    var margMot = pv - pc;
+    var contrib = pc - custoMarg;
+    var margLoja = pv - custoCarr;
 
-    set('r-unit', brl(unit));
-    set('r-pct', pv > 0 ? Math.round((unit / pv) * 100) + '% do preço de venda' : 'defina o preço de venda');
-    set('r-dia', brl(unit * cd));
+    set('c-marg', brl(custoMarg));
+    set('c-carr', brl(custoCarr));
+    set('c-contrib', brl(contrib));
+    set('c-margloja', brl(margLoja));
+    set('c-margljpct', pctTxt(margLoja, pv) + ' sobre o preço de loja');
+
+    var flag = document.getElementById('c-flag');
+    var sobra = pc - custoCarr;
+    if (sobra >= 0) {
+      flag.className = 'flag ok';
+      flag.textContent = '✅ O repasse cobre o custo carregado' +
+        (sobra > 0 ? ' e ainda deixa ' + brl(sobra) + ' de margem por cookie.' : ' — o canal é neutro no resultado.');
+    } else {
+      flag.className = 'flag bad';
+      flag.textContent = '⚠️ O repasse está ' + brl(-sobra) + ' ABAIXO do custo carregado. Cada cookie vendido pelo motorista consome ' + brl(-sobra) + ' do resultado.';
+    }
+
+    fillTable('tabela-custo', [
+      [td('Ingredientes (massa + recheio)'), td(brl(ing)), td('estimativa — substituir pelo CMV real', 'plus')],
+      [td('Embalagem individual + rótulo'), td(brl(emb)), td('obrigatória para venda por terceiro', 'plus')],
+      [td('= Custo marginal', 'tot'), td(brl(custoMarg), 'tot'), td('o que sai do caixa por cookie extra', 'tot')],
+      [td('Mão de obra + rateio de custo fixo'), td(brl(mo)), td('conforme orientação do briefing', 'plus')],
+      [td('= Custo carregado', 'tot'), td(brl(custoCarr), 'tot'), td('custo contábil cheio da unidade', 'tot')],
+      [td('Repasse ao motorista'), td(brl(pc)), td('preço que ele paga na retirada', 'plus')],
+      [td('Preço de loja'), td(brl(pv)), td('preço que o passageiro paga', 'plus')],
+      [td('= Ganho do motorista', 'tot'), td(brl(margMot), 'tot'), td(pctTxt(margMot, pv) + ' do preço de venda', 'tot')]
+    ]);
+
+    // --- volume ---
+    var cd = num('cd'), dm = num('dm'), nm = num('nm');
+    var mesQtd = cd * dm;
+    var totalQtd = mesQtd * nm;
+
+    set('r-unit', brl(margMot));
+    set('r-pct', pv > 0 ? pctTxt(margMot, pv) + ' do preço de venda' : 'defina o preço de venda');
+    set('r-dia', brl(margMot * cd));
     set('r-diaqtd', int(cd) + (cd === 1 ? ' cookie vendido' : ' cookies vendidos'));
-    set('r-mes', brl(unit * mesQtd));
+    set('r-mes', brl(margMot * mesQtd));
     set('r-mesqtd', int(mesQtd) + ' cookies no mês');
     set('r-lote', brl(pc * cd));
 
-    var totalQtd = mesQtd * nm;
     set('h-qtd', int(totalQtd));
     set('h-fat', brl(totalQtd * pc));
+    set('h-contrib', brl(totalQtd * contrib));
     set('h-pes', int(totalQtd));
-    set('h-conv', int(totalQtd * 0.1));
+    set('txt-contrib', brl(contrib));
+    set('txt-contribmes', brl(totalQtd * contrib));
 
-    var t = document.getElementById('tabela-cenarios');
-    while (t.rows.length > 1) { t.deleteRow(1); }
-    CENARIOS.forEach(function (q) {
-      var r = t.insertRow(-1);
-      r.innerHTML =
-        '<td class="num">' + q + '</td>' +
-        '<td>' + brl(unit * q) + '</td>' +
-        '<td class="dest">' + brl(unit * q * dm) + '</td>' +
-        '<td>' + brl(pc * q) + '</td>' +
-        '<td>' + int(q * dm) + ' cookies/m\u00eas</td>';
-    });
+    // --- programa de indicação ---
+    var tx = num('tx') / 100, bn = num('bn');
+    var premios = num('p1') + num('p2') + num('p3');
+    var resgates = totalQtd * tx;
+    var receita = resgates * pv;
+    var custoGratis = resgates * custoMarg;
+    var custoVendido = resgates * custoMarg;
+    var bonus = resgates * bn;
+    var resultado = receita - custoGratis - custoVendido - bonus - premios;
+    var rateio = resgates > 0 ? premios / resgates : 0;
+    var cac = resgates > 0 ? (custoGratis + bonus + premios) / resgates : 0;
+
+    set('v-dist', int(totalQtd));
+    set('v-resg', int(resgates));
+    set('v-rec', brl(receita));
+    set('v-gratis', brl(custoGratis));
+    set('v-bonus', brl(bonus));
+    set('v-premios', brl(premios));
+    set('v-result', brl(resultado));
+    set('v-cac', resgates > 0 ? brl(cac) : '—');
+    document.getElementById('v-result').parentNode.className = resultado < 0 ? 'rcard hl neg' : 'rcard hl';
+    set('v-resultnote', resultado >= 0
+      ? 'sobra depois de tudo pago'
+      : 'o programa custa mais do que gera');
+
+    fillTable('tabela-voucher', [
+      [td('Receita do cookie pago'), td('+ ' + brl(pv)), td('o passageiro paga 1 preço de loja', 'plus')],
+      [td('Custo do cookie pago'), td('− ' + brl(custoMarg)), td('custo marginal', 'plus')],
+      [td('Custo do cookie grátis'), td('− ' + brl(custoMarg)), td('este é o custo real da promoção', 'plus')],
+      [td('Bônus ao motorista'), td('− ' + brl(bn)), td('por voucher resgatado', 'plus')],
+      [td('Rateio do prêmio do ranking'), td('− ' + brl(rateio)), td(resgates > 0 ? brl(premios) + ' ÷ ' + int(resgates) + ' resgates' : 'sem resgates no cenário', 'plus')],
+      [td('= Resultado por resgate', 'tot'), td((resgates > 0 ? (resultado / resgates >= 0 ? '+ ' : '') + brl(resultado / resgates) : '—'), 'tot'), td('e 1 cliente novo dentro da loja', 'tot')]
+    ]);
+
+    var cp = document.getElementById('callout-programa');
+    if (resultado >= 0) {
+      cp.className = 'callout';
+      cp.innerHTML = '💡 <b>Leitura:</b> neste cenário o programa se paga e ainda sobram <b>' + brl(resultado) +
+        '</b> no mês. Ou seja, os <b>' + int(resgates) + ' clientes novos saem de graça</b> — o cookie pago na mesma visita cobre o cookie oferecido, o bônus e os prêmios. E isso sem contar bebida, salgado ou segunda visita.';
+    } else {
+      cp.className = 'callout alert';
+      cp.innerHTML = '⚠️ <b>Leitura:</b> neste cenário o programa fecha em <b>' + brl(resultado) +
+        '</b> no mês — os prêmios fixos não se diluem em resgates suficientes. Custo por cliente novo: <b>' + (resgates > 0 ? brl(cac) : '—') +
+        '</b>. Ou aumenta o volume, ou reduz o pódio.';
+    }
+
+    // --- ranking de ganhos ---
+    fillTable('tabela-ranking', PERFIS.map(function (perf) {
+      var q = perf[0], mes = q * dm, marg = margMot * mes, bon = mes * tx * bn;
+      return [
+        td('<b>' + perf[1] + '</b>'),
+        td(int(q), 'num'),
+        td(int(mes)),
+        td(brl(marg)),
+        td(brl(bon)),
+        td(brl(marg + bon), 'dest'),
+        td(brl(marg + bon + num('p1')))
+      ];
+    }));
   }
 
-  ['pv', 'pc', 'cd', 'dm', 'nm'].forEach(function (id) {
+  ['ing', 'emb', 'mo', 'pv', 'pc', 'cd', 'dm', 'nm', 'tx', 'bn', 'p1', 'p2', 'p3'].forEach(function (id) {
     document.getElementById(id).addEventListener('input', render);
   });
   render();
