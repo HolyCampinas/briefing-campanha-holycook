@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Briefing — Cookie a Bordo | Motoristas Parceiros Holy Cook</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #faf6f0; color: #33241a; line-height: 1.6; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 24px 20px 80px; }
+  header { text-align: center; padding: 40px 16px 28px; }
+  header h1 { font-size: 2.3rem; color: #6b3f1d; letter-spacing: .5px; }
+  header .sub { font-size: 1.05rem; margin-top: 8px; font-weight: 700; }
+  header .sub2 { color: #b8862d; font-size: .9rem; margin-top: 4px; }
+  nav.toc { position: sticky; top: 0; z-index: 8; background: #faf6f0; display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; padding: 10px 4px; margin-bottom: 4px; border-bottom: 2px solid #e8dccc; }
+  nav.toc a { font-size: .82rem; font-weight: 700; color: #6b3f1d; text-decoration: none; background: #fff; border: 1px solid #e8dccc; border-radius: 999px; padding: 7px 14px; white-space: nowrap; }
+  nav.toc a:hover { background: #6b3f1d; color: #fff; border-color: #6b3f1d; }
+  .box { background: #fff; border: 1px solid #e8dccc; border-radius: 14px; padding: 24px 26px; margin: 18px 0; box-shadow: 0 1px 4px rgba(107,63,29,.06); scroll-margin-top: 66px; }
+  .box h2 { color: #6b3f1d; font-size: 1.3rem; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+  .box h2 .n { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 50%; background: #6b3f1d; color: #fff; font-size: .95rem; flex-shrink: 0; }
+  .box p { margin: 8px 0; }
+  .box h3 { color: #b8862d; font-size: 1rem; margin: 18px 0 6px; }
+  .box h3:first-of-type { margin-top: 4px; }
+  .lead { font-size: 1.02rem; }
+  .usotag { display: inline-block; background: #f5ebdf; color: #6b3f1d; border-radius: 8px; padding: 8px 12px; font-size: .88rem; margin-top: 10px; margin-right: 6px; }
+  .promotag { display: inline-block; background: #6b3f1d; color: #fff; border-radius: 8px; padding: 8px 12px; font-size: .88rem; margin-top: 8px; }
+  ul.el { padding-left: 4px; margin: 6px 0 4px; list-style: none; }
+  ul.el li { padding: 6px 0 6px 26px; position: relative; font-size: .95rem; border-bottom: 1px dashed #efe4d5; }
+  ul.el li:last-child { border-bottom: none; }
+  ul.el li::before { content: "🍪"; position: absolute; left: 0; top: 5px; font-size: .85rem; }
+  .callout { background: #fdf3e0; border: 1px solid #ecd4a0; border-radius: 10px; padding: 12px 16px; margin-top: 14px; font-size: .9rem; }
+  .callout b { color: #b8862d; }
+  .callout.alert { background: #fdeceb; border-color: #f0bcb6; }
+  .callout.alert b { color: #c0392b; }
+  .callout.ok { background: #edf7ee; border-color: #bfe0c2; }
+  .callout.ok b { color: #2e7d32; }
+  .frentetag { display: inline-block; font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: #fff; background: #b8862d; border-radius: 999px; padding: 3px 12px; margin-bottom: 8px; }
+  .status { display: inline-block; font-size: .74rem; font-weight: 700; border-radius: 999px; padding: 3px 11px; margin-left: 6px; }
+  .status.on { background: #e8f5e9; color: #2e7d32; }
+  .status.wip { background: #fdf3e0; color: #b8862d; }
+  .status.new { background: #ede7f6; color: #5e35b1; }
+  .jornada { display: flex; flex-wrap: wrap; gap: 8px; align-items: stretch; margin-top: 14px; }
+  .jstep { flex: 1 1 150px; background: #fdf8ee; border: 1px solid #e8dccc; border-radius: 10px; padding: 14px; text-align: center; }
+  .jstep .jnum { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; background: #6b3f1d; color: #fff; font-weight: 700; font-size: .85rem; margin-bottom: 8px; }
+  .jstep .jtitle { font-weight: 700; color: #6b3f1d; font-size: .86rem; margin-bottom: 4px; }
+  .jstep .jdesc { font-size: .76rem; color: #6b5745; }
+  .jarrow { display: flex; align-items: center; justify-content: center; color: #b8862d; font-size: 1.2rem; flex: 0 0 16px; }
+  table.cron { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: .88rem; }
+  table.cron th { background: #6b3f1d; color: #fff; padding: 8px 10px; text-align: left; }
+  table.cron td { border: 1px solid #e8dccc; padding: 8px 10px; }
+  table.cron tr:nth-child(even) td { background: #f5ebdf; }
+  table.cron td.num { font-weight: 700; color: #b8862d; text-align: center; width: 34px; }
+  table.cron td.dest { font-weight: 700; color: #2e7d32; }
+  .tablewrap { overflow-x: auto; }
+  .calc { background: #fdf8ee; border: 1px solid #e8dccc; border-radius: 12px; padding: 18px; margin-top: 14px; }
+  .calc .fields { display: flex; flex-wrap: wrap; gap: 12px; }
+  .calc .field { flex: 1 1 150px; }
+  .calc label { display: block; font-size: .76rem; font-weight: 700; color: #6b3f1d; text-transform: uppercase; letter-spacing: .04em; margin-bottom: 4px; }
+  .calc input { width: 100%; font-size: 1rem; font-family: inherit; padding: 8px 10px; border: 1px solid #e8dccc; border-radius: 8px; background: #fff; color: #33241a; }
+  .calc input:focus { outline: 2px solid #b8862d; outline-offset: 1px; }
+  .results { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+  .rcard { flex: 1 1 150px; background: #fff; border: 1px solid #e8dccc; border-radius: 10px; padding: 12px 14px; }
+  .rcard .rlabel { font-size: .72rem; text-transform: uppercase; letter-spacing: .05em; color: #8a6d55; font-weight: 700; }
+  .rcard .rvalue { font-size: 1.35rem; font-weight: 700; color: #6b3f1d; margin-top: 2px; }
+  .rcard .rnote { font-size: .74rem; color: #8a6d55; }
+  .rcard.hl { background: #6b3f1d; border-color: #6b3f1d; }
+  .rcard.hl .rlabel, .rcard.hl .rnote { color: #e8d9c6; }
+  .rcard.hl .rvalue { color: #fff; }
+  .cols { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 12px; }
+  .col { flex: 1 1 260px; background: #fdf8ee; border: 1px solid #e8dccc; border-radius: 10px; padding: 14px 16px; }
+  .col h4 { color: #6b3f1d; font-size: .95rem; margin-bottom: 6px; }
+  .col .tag { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; }
+  .col .tag.rec { color: #2e7d32; }
+  .col .tag.alt { color: #b8862d; }
+  .col ul { margin: 8px 0 0 18px; font-size: .86rem; }
+  .col ul li { margin-bottom: 4px; }
+  .backlink { display: inline-block; font-size: .82rem; font-weight: 700; color: #6b3f1d; text-decoration: none; margin-bottom: 6px; }
+  .backlink:hover { color: #b8862d; }
+  footer { text-align: center; margin-top: 46px; font-size: .85rem; color: #8a6d55; }
+  @media (max-width: 620px) {
+    .jornada { flex-direction: column; }
+    .jarrow { transform: rotate(90deg); }
+    header h1 { font-size: 1.9rem; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <a class="backlink" href="../">← Voltar para o briefing da campanha</a>
+  <h1>🍪 HOLY COOK</h1>
+  <div class="sub">Briefing do Projeto — Cookie a Bordo</div>
+  <div class="sub2">Revenda por motoristas de aplicativo · rascunho para validação</div>
+</header>
+
+<nav class="toc">
+  <a href="#ideia">A ideia</a>
+  <a href="#fluxo">Como funciona</a>
+  <a href="#numeros">Números</a>
+  <a href="#modelo">Modelo de venda</a>
+  <a href="#kit">Kit do motorista</a>
+  <a href="#operacao">Operação</a>
+  <a href="#recrutamento">Recrutamento</a>
+  <a href="#regras">Regras do parceiro</a>
+  <a href="#riscos">Riscos</a>
+  <a href="#piloto">Piloto</a>
+  <a href="#decisoes">Decisões em aberto</a>
+</nav>
+
+<div class="box" id="ideia">
+  <span class="frentetag">Projeto novo</span>
+  <h2><span class="n">1</span> A ideia <span class="status new">rascunho</span></h2>
+  <p class="lead">Transformar motoristas de aplicativo em <b>pontos de venda móveis</b> da Holy Cook. O motorista compra o cookie da gente a preço de custo e revende dentro do carro, para os próprios passageiros, <b>pelo mesmo preço da loja</b>.</p>
+  <div class="promotag">🚗 O motorista paga o custo, vende pelo preço de loja e fica com a diferença inteira.</div>
+
+  <h3>Por que isso faz sentido para a Holy Cook</h3>
+  <ul class="el">
+    <li><b>Alcance com CAC zero:</b> cada corrida é uma degustação paga. Gente que nunca ouviu falar da marca prova o cookie sem a gente gastar um centavo em mídia.</li>
+    <li><b>Capilaridade sem ponto novo:</b> dezenas de "vitrines" circulando por Campinas, Piracicaba e Paulínia — sem aluguel, sem funcionário, sem obra.</li>
+    <li><b>Volume de produção:</b> ocupa capacidade ociosa da cozinha e melhora a diluição do custo fixo, mesmo sem margem no produto em si.</li>
+    <li><b>Porta de entrada para a loja:</b> quem prova no carro é um cliente potencial das lojas e do delivery — desde que a embalagem leve ele até lá (ver <a href="#operacao">§6.4</a>).</li>
+  </ul>
+
+  <h3>Por que faz sentido para o motorista</h3>
+  <ul class="el">
+    <li>Renda extra sem mudar a rotina — ele já está no carro, já tem passageiro.</li>
+    <li>Ganho alto por unidade: quase <b>metade do valor de venda</b> fica com ele.</li>
+    <li>Sem mensalidade, sem meta, sem exclusividade. Ele pega quantos quiser, quando quiser.</li>
+  </ul>
+
+  <div class="callout alert">⚠️ <b>A premissa central precisa ser validada antes de tudo:</b> "preço de custo" só é neutro se o valor cobrir <b>CMV real + embalagem + perda + mão de obra</b>. Se o número for chutado por baixo, o projeto não é neutro — é prejuízo por unidade, multiplicado pelo volume. O primeiro passo é fechar o custo real do cookie com a produção. Os R$ 10,00 usados aqui são um valor de exemplo do briefing inicial, não um preço aprovado.</div>
+</div>
+
+<div class="box" id="fluxo">
+  <h2><span class="n">2</span> Como funciona</h2>
+  <p>O ciclo completo, do cadastro do motorista até o passageiro virar cliente da loja:</p>
+  <div class="jornada">
+    <div class="jstep">
+      <div class="jnum">1</div>
+      <div class="jtitle">Motorista se cadastra</div>
+      <div class="jdesc">Formulário simples + grupo de WhatsApp dos parceiros</div>
+    </div>
+    <div class="jarrow">→</div>
+    <div class="jstep">
+      <div class="jnum">2</div>
+      <div class="jtitle">Retira o lote na loja</div>
+      <div class="jdesc">Paga o preço de custo no Pix e leva 5 a 20 cookies</div>
+    </div>
+    <div class="jarrow">→</div>
+    <div class="jstep">
+      <div class="jnum">3</div>
+      <div class="jtitle">Oferece na corrida</div>
+      <div class="jdesc">Expositor no carro + plaquinha com preço e sabores</div>
+    </div>
+    <div class="jarrow">→</div>
+    <div class="jstep">
+      <div class="jnum">4</div>
+      <div class="jtitle">Passageiro compra</div>
+      <div class="jdesc">Paga no Pix direto ao motorista, pelo preço de loja</div>
+    </div>
+    <div class="jarrow">→</div>
+    <div class="jstep">
+      <div class="jnum">5</div>
+      <div class="jtitle">Vira cliente da loja</div>
+      <div class="jdesc">QR na embalagem leva ao delivery ou à loja mais próxima</div>
+    </div>
+  </div>
+  <div class="callout ok">💡 <b>O dinheiro é simples de propósito:</b> a Holy Cook recebe uma vez só, na retirada. O que acontece dentro do carro é problema (e lucro) do motorista. Sem acerto de contas, sem cobrança, sem inadimplência.</div>
+</div>
+
+<div class="box" id="numeros">
+  <h2><span class="n">3</span> Números <span class="status wip">valores de exemplo</span></h2>
+  <p>Simulação com o cookie de Nutella a <b>R$ 18,90</b> (preço de loja) e custo de repasse de <b>R$ 10,00</b>. Ajuste os campos para testar outros cenários — os valores dos cartões e da tabela recalculam sozinhos.</p>
+
+  <div class="calc">
+    <div class="fields">
+      <div class="field">
+        <label for="pv">Preço de venda (R$)</label>
+        <input type="number" id="pv" value="18.90" min="0" step="0.10">
+      </div>
+      <div class="field">
+        <label for="pc">Custo de repasse (R$)</label>
+        <input type="number" id="pc" value="10.00" min="0" step="0.10">
+      </div>
+      <div class="field">
+        <label for="cd">Cookies por dia</label>
+        <input type="number" id="cd" value="10" min="0" step="1">
+      </div>
+      <div class="field">
+        <label for="dm">Dias por mês</label>
+        <input type="number" id="dm" value="26" min="0" step="1">
+      </div>
+      <div class="field">
+        <label for="nm">Nº de motoristas</label>
+        <input type="number" id="nm" value="10" min="0" step="1">
+      </div>
+    </div>
+
+    <h3 style="margin-top:18px">Para o motorista</h3>
+    <div class="results">
+      <div class="rcard">
+        <div class="rlabel">Ganho por cookie</div>
+        <div class="rvalue" id="r-unit">R$ 8,90</div>
+        <div class="rnote" id="r-pct">47% do preço de venda</div>
+      </div>
+      <div class="rcard">
+        <div class="rlabel">Ganho por dia</div>
+        <div class="rvalue" id="r-dia">R$ 89,00</div>
+        <div class="rnote" id="r-diaqtd">10 cookies vendidos</div>
+      </div>
+      <div class="rcard hl">
+        <div class="rlabel">Ganho por mês</div>
+        <div class="rvalue" id="r-mes">R$ 2.314,00</div>
+        <div class="rnote" id="r-mesqtd">260 cookies no mês</div>
+      </div>
+      <div class="rcard">
+        <div class="rlabel">Investimento por lote</div>
+        <div class="rvalue" id="r-lote">R$ 100,00</div>
+        <div class="rnote">o que ele desembolsa na retirada</div>
+      </div>
+    </div>
+
+    <h3 style="margin-top:18px">Para a Holy Cook</h3>
+    <div class="results">
+      <div class="rcard">
+        <div class="rlabel">Cookies / mês</div>
+        <div class="rvalue" id="h-qtd">2.600</div>
+        <div class="rnote">volume adicional de produção</div>
+      </div>
+      <div class="rcard hl">
+        <div class="rlabel">Faturamento / mês</div>
+        <div class="rvalue" id="h-fat">R$ 26.000,00</div>
+        <div class="rnote">a preço de custo — margem zero por desenho</div>
+      </div>
+      <div class="rcard">
+        <div class="rlabel">Pessoas alcançadas</div>
+        <div class="rvalue" id="h-pes">2.600</div>
+        <div class="rnote">degustações pagas, CAC zero</div>
+      </div>
+      <div class="rcard">
+        <div class="rlabel">Novos clientes (a 10%)</div>
+        <div class="rvalue" id="h-conv">260</div>
+        <div class="rnote">se 1 em 10 for à loja ou pedir delivery</div>
+      </div>
+    </div>
+  </div>
+
+  <h3>Cenários por motorista</h3>
+  <div class="tablewrap">
+    <table class="cron" id="tabela-cenarios">
+      <tr><th>Cookies/dia</th><th>Ganho/dia</th><th>Ganho/mês</th><th>Custo do lote</th><th>Volume p/ Holy Cook</th></tr>
+    </table>
+  </div>
+  <div class="usotag">📌 Base: 26 dias trabalhados por mês</div>
+  <div class="usotag">📌 Ganho do motorista = preço de venda − custo de repasse</div>
+
+  <div class="callout">🎯 <b>Leitura do cenário base (10 cookies/dia):</b> o motorista tira cerca de R$ 2,3 mil por mês vendendo dois cookies a cada três corridas — dinheiro relevante o suficiente para ele levar o projeto a sério e não abandonar na primeira semana. É esse número que sustenta o recrutamento.</div>
+  <div class="callout alert">⚠️ <b>Cuidado com o cenário de 20/dia:</b> vender 20 cookies por dia exige oferecer para praticamente todo passageiro e converter muito bem. Para o recrutamento, comunicar <b>5 a 10 por dia</b> como expectativa realista. Prometer R$ 4,6 mil e entregar R$ 1,1 mil queima o parceiro e a marca.</div>
+</div>
+
+<div class="box" id="modelo">
+  <h2><span class="n">4</span> Modelo de venda: à vista ou consignado</h2>
+  <p>A decisão mais importante do projeto depois do preço. As duas opções:</p>
+  <div class="cols">
+    <div class="col">
+      <div class="tag rec">✅ Recomendado — venda à vista</div>
+      <h4>Motorista compra o lote</h4>
+      <ul>
+        <li>Ele paga no Pix na retirada e o cookie é dele.</li>
+        <li>Risco zero de inadimplência e nenhum controle de acerto.</li>
+        <li>Quem pagou, vende: o dinheiro dele está lá dentro.</li>
+        <li>Contra: barreira de entrada. R$ 50 a R$ 200 na frente afasta parte dos motoristas.</li>
+      </ul>
+    </div>
+    <div class="col">
+      <div class="tag alt">◐ Alternativa — consignado</div>
+      <h4>Leva agora, paga depois</h4>
+      <ul>
+        <li>Recrutamento muito mais fácil — entrada sem custo.</li>
+        <li>Contra: risco de calote e de sobra devolvida fora da validade.</li>
+        <li>Exige controle de lote, cobrança e reconciliação por motorista.</li>
+        <li>Uso sugerido: <b>só o primeiro lote</b>, como amostra de entrada.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="callout ok">💡 <b>Meio-termo sugerido:</b> primeiro lote de 5 cookies em consignação (o motorista testa sem risco e entende que vende), e a partir do segundo lote tudo à vista. Baixa a barreira de entrada sem criar uma operação de cobrança.</div>
+</div>
+
+<div class="box" id="kit">
+  <h2><span class="n">5</span> Kit do motorista parceiro</h2>
+  <p>O que o motorista precisa receber para a venda acontecer sem ele ter que explicar nada. Ele está dirigindo — a venda tem que se vender sozinha.</p>
+  <ul class="el">
+    <li><b>Expositor / caixa de transporte:</b> mantém o cookie apresentável e protegido do calor do carro. Precisa caber no banco do carona ou no console.</li>
+    <li><b>Plaquinha no encosto de cabeça:</b> sabores, preço e "peça ao motorista". É o que o passageiro lê nos primeiros 10 segundos da corrida — é o vendedor de verdade.</li>
+    <li><b>QR de pagamento do motorista:</b> Pix dele, impresso e plastificado. Sem digitar chave, sem troco.</li>
+    <li><b>Adesivo de vidro:</b> "Aqui tem Holy Cook" — mídia externa de graça, circulando pela cidade.</li>
+    <li><b>Guia rápido (1 página):</b> como oferecer, como conservar, prazo de validade, como repor.</li>
+    <li><b>Embalagem individual com rótulo e QR:</b> item obrigatório — ver <a href="#operacao">§6</a> e <a href="#riscos">§9</a>.</li>
+  </ul>
+  <div class="callout">🎨 <b>Depende de design:</b> plaquinha, adesivo e rótulo entram na mesma fila do designer que já atende o flyer da campanha. Vale avaliar se sai no mesmo pedido de gráfica, para diluir custo de produção.</div>
+</div>
+
+<div class="box" id="operacao">
+  <h2><span class="n">6</span> Operação e logística</h2>
+
+  <h3>6.1 Retirada e reposição</h3>
+  <ul class="el">
+    <li>Retirada na loja da unidade mais próxima, em horário definido (sugestão: início da manhã, com o cookie do dia).</li>
+    <li>Lotes pequenos e frequentes: melhor 10 cookies três vezes por semana do que 30 de uma vez.</li>
+    <li>Aviso de reposição pelo grupo de WhatsApp dos parceiros.</li>
+  </ul>
+
+  <h3>6.2 Validade e conservação</h3>
+  <ul class="el">
+    <li>Carro fechado no sol de Campinas passa de 50 °C. Cookie com recheio de Nutella derrete, deforma e a apresentação vai junto.</li>
+    <li>Definir com a produção a <b>validade real</b> do cookie embalado e o comportamento dele no calor.</li>
+    <li>Regra prática para o parceiro: só pegar o que ele vende em 2 a 3 dias.</li>
+    <li>Avaliar bolsa térmica no kit — pode ser a diferença entre o projeto funcionar e virar reclamação.</li>
+  </ul>
+
+  <h3>6.3 Rotulagem e formalização</h3>
+  <ul class="el">
+    <li>O cookie sai da loja embalado, com rótulo: denominação, ingredientes, alergênicos, lote, validade e CNPJ do fabricante.</li>
+    <li>A venda da Holy Cook para o motorista é uma <b>venda para revenda</b> — precisa de definição fiscal (qual nota, qual regime).</li>
+    <li>Validar com o contador e com a vigilância sanitária o enquadramento de um terceiro revendendo produto embalado da marca.</li>
+  </ul>
+
+  <h3>6.4 Conversão para a loja</h3>
+  <ul class="el">
+    <li>Toda embalagem leva um QR que abre o delivery ou o mapa das três unidades.</li>
+    <li>Sugestão: cupom de primeira compra atrelado ao QR — assim dá para <b>medir</b> quantos passageiros viraram clientes.</li>
+    <li>É a única forma de provar o retorno de um projeto que, por desenho, não tem margem no produto.</li>
+  </ul>
+
+  <h3>6.5 Controle</h3>
+  <ul class="el">
+    <li>Planilha simples: motorista, data, quantidade retirada, valor pago, unidade.</li>
+    <li>Métrica-chave: <b>quantos motoristas repõem</b> (quem repõe está vendendo) e quantos somem depois do primeiro lote.</li>
+    <li>Pode aproveitar a mesma planilha de controle da campanha, com uma aba nova.</li>
+  </ul>
+</div>
+
+<div class="box" id="recrutamento">
+  <h2><span class="n">7</span> Recrutamento de motoristas</h2>
+  <p>Onde encontrar os primeiros parceiros, do mais barato para o mais caro:</p>
+  <ul class="el">
+    <li><b>Nos próprios clientes:</b> perguntar no balcão e no delivery quem é motorista de app. Já conhece o produto, já gosta — é o melhor parceiro possível.</li>
+    <li><b>Grupos de WhatsApp, Telegram e Facebook de motoristas</b> de Campinas, Piracicaba e Paulínia.</li>
+    <li><b>Pontos de concentração:</b> filas de aeroporto, rodoviária, shoppings, postos de gasolina.</li>
+    <li><b>Nas próprias corridas:</b> a equipe da Holy Cook conta a ideia para o motorista quando pedir um carro. Custo zero, conversão alta.</li>
+    <li><b>Um vídeo do método viral</b> dedicado ao projeto — "motorista de app faz R$ 2 mil vendendo cookie no carro" é conteúdo que roda sozinho e recruta.</li>
+  </ul>
+  <div class="callout">📣 <b>O argumento é o número, não o cookie:</b> "você já está no carro; dá para tirar R$ 80 a R$ 90 por dia oferecendo cookie pros seus passageiros, sem custo de entrada". O cookie prova a si mesmo depois.</div>
+</div>
+
+<div class="box" id="regras">
+  <h2><span class="n">8</span> Regras do parceiro</h2>
+  <p>Pouquíssimas regras, mas inegociáveis — são elas que protegem a marca dentro de um carro que não é nosso.</p>
+  <ul class="el">
+    <li><b>Preço fixo:</b> vende exatamente pelo preço de loja. Nem mais caro (o passageiro se sente enganado), nem mais barato (canibaliza a loja e desvaloriza o produto).</li>
+    <li><b>Sem oferta insistente:</b> oferece uma vez, com leveza. Passageiro constrangido vira avaliação ruim — para o motorista e para a marca.</li>
+    <li><b>Conservação:</b> cookie em expositor fechado, nunca solto no banco ou no porta-malas quente.</li>
+    <li><b>Validade:</b> nunca vender fora do prazo. Sobra vencida é perda dele, não é trocada.</li>
+    <li><b>Só produto Holy Cook</b> no expositor da marca.</li>
+    <li><b>Não é vínculo:</b> o parceiro não é funcionário, não tem meta e não tem exclusividade. Isso precisa estar escrito no termo de adesão.</li>
+  </ul>
+  <div class="callout alert">⚠️ <b>Verificar antes de escalar:</b> as políticas de Uber e 99 sobre venda de itens dentro do carro, e se há restrição municipal para comércio de alimentos em veículo. É prática comum entre motoristas, mas o projeto coloca a marca junto — vale confirmar em vez de assumir.</div>
+</div>
+
+<div class="box" id="riscos">
+  <h2><span class="n">9</span> Riscos e pontos de atenção</h2>
+  <div class="tablewrap">
+    <table class="cron">
+      <tr><th>Risco</th><th>Impacto</th><th>Como reduzir</th></tr>
+      <tr>
+        <td>O "preço de custo" está abaixo do custo real</td>
+        <td>Prejuízo por unidade, escalando com o volume</td>
+        <td class="dest">Fechar o CMV real (incluindo embalagem e perda) antes do piloto</td>
+      </tr>
+      <tr>
+        <td>Cookie derretido ou amassado no carro</td>
+        <td>Experiência ruim de primeira impressão da marca</td>
+        <td class="dest">Expositor rígido, bolsa térmica, lote pequeno</td>
+      </tr>
+      <tr>
+        <td>Motorista vende por outro preço</td>
+        <td>Confusão de preço e canibalização da loja</td>
+        <td class="dest">Preço impresso na plaquinha e na embalagem</td>
+      </tr>
+      <tr>
+        <td>Motorista some depois do 1º lote</td>
+        <td>Custo de cadastro e kit sem retorno</td>
+        <td class="dest">Kit barato no início; kit completo só na 2ª reposição</td>
+      </tr>
+      <tr>
+        <td>Passageiro se sente pressionado</td>
+        <td>Marca associada a incômodo</td>
+        <td class="dest">Regra de oferta única + comunicação passiva (plaquinha)</td>
+      </tr>
+      <tr>
+        <td>Pendência fiscal ou sanitária</td>
+        <td>Trava o projeto depois de já estar rodando</td>
+        <td class="dest">Alinhar com contador antes do piloto, não depois</td>
+      </tr>
+      <tr>
+        <td>Projeto sem margem e sem métrica de retorno</td>
+        <td>Consome cozinha e gestão sem resultado comprovável</td>
+        <td class="dest">QR com cupom rastreável na embalagem desde o dia 1</td>
+      </tr>
+    </table>
+  </div>
+</div>
+
+<div class="box" id="piloto">
+  <h2><span class="n">10</span> Piloto sugerido</h2>
+  <p>Antes de montar operação, testar a premissa com o menor custo possível: <b>o passageiro compra cookie dentro do carro?</b></p>
+  <div class="tablewrap">
+    <table class="cron">
+      <tr><th>Nº</th><th>Etapa</th><th>Duração</th><th>Entregável</th></tr>
+      <tr><td class="num">1</td><td>Fechar CMV real e definir o preço de repasse</td><td>2 dias</td><td>Preço de custo aprovado</td></tr>
+      <tr><td class="num">2</td><td>Alinhamento fiscal e sanitário com o contador</td><td>3 dias</td><td>Sinal verde ou ajuste de modelo</td></tr>
+      <tr><td class="num">3</td><td>Rótulo, plaquinha e adesivo (design + gráfica)</td><td>7 dias</td><td>Kit mínimo pronto</td></tr>
+      <tr><td class="num">4</td><td>Recrutar 5 motoristas em Campinas</td><td>5 dias</td><td>5 parceiros no grupo de WhatsApp</td></tr>
+      <tr><td class="num">5</td><td>Piloto rodando</td><td>3 semanas</td><td>Vendas por motorista por dia</td></tr>
+      <tr><td class="num">6</td><td>Análise e decisão de escala</td><td>2 dias</td><td>Escalar, ajustar ou encerrar</td></tr>
+    </table>
+  </div>
+  <div class="promotag">🎯 Critério de sucesso: média de 5+ cookies/dia por motorista e pelo menos 3 dos 5 repondo na 2ª semana.</div>
+  <div class="usotag">🚗 Escopo do piloto: 1 cidade (Campinas), 5 motoristas, 3 semanas</div>
+  <div class="usotag">💰 Investimento estimado: kit mínimo dos 5 parceiros + cookies do 1º lote</div>
+</div>
+
+<div class="box" id="decisoes">
+  <h2><span class="n">11</span> Decisões em aberto</h2>
+  <p>O que precisa de definição sua antes do briefing virar execução:</p>
+  <ul class="el">
+    <li><b>Preço de repasse:</b> qual o CMV real do cookie? O valor de R$ 10,00 cobre ingredientes, embalagem, mão de obra e perda — ou está abaixo?</li>
+    <li><b>À vista ou consignado?</b> (ver <a href="#modelo">§4</a> — recomendação: à vista, com o 1º lote consignado).</li>
+    <li><b>Quais sabores entram?</b> Só os que aguentam calor e transporte, ou o catálogo inteiro?</li>
+    <li><b>Quantos motoristas no piloto</b> e em qual unidade?</li>
+    <li><b>Quem gerencia?</b> Cadastro, grupo de WhatsApp, reposição e planilha precisam de um dono.</li>
+    <li><b>Existe termo de adesão?</b> Documento simples deixando claro que não há vínculo empregatício.</li>
+    <li><b>O motorista ganha algo além da margem?</b> Ex.: cookie grátis por lote vendido, ou bônus por indicação de outro motorista.</li>
+    <li><b>Como medir a conversão para a loja?</b> Cupom rastreável no QR da embalagem — sim ou não?</li>
+  </ul>
+</div>
+
+<footer>
+  Holy Cook · Briefing do projeto Cookie a Bordo — documento vivo, sujeito a ajustes.<br>
+  Valores financeiros são simulações a partir de premissas ainda não validadas.
+</footer>
+
+</div>
+
+<script>
+(function () {
+  var brl = function (v) {
+    return 'R$ ' + v.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  };
+  var int = function (v) {
+    return Math.round(v).toLocaleString('pt-BR');
+  };
+  var num = function (id) {
+    var v = parseFloat(document.getElementById(id).value);
+    return isNaN(v) || v < 0 ? 0 : v;
+  };
+  var set = function (id, txt) {
+    document.getElementById(id).textContent = txt;
+  };
+
+  var CENARIOS = [5, 10, 15, 20];
+
+  function render() {
+    var pv = num('pv'), pc = num('pc'), cd = num('cd'), dm = num('dm'), nm = num('nm');
+    var unit = pv - pc;
+    var mesQtd = cd * dm;
+
+    set('r-unit', brl(unit));
+    set('r-pct', pv > 0 ? Math.round((unit / pv) * 100) + '% do preço de venda' : 'defina o preço de venda');
+    set('r-dia', brl(unit * cd));
+    set('r-diaqtd', int(cd) + (cd === 1 ? ' cookie vendido' : ' cookies vendidos'));
+    set('r-mes', brl(unit * mesQtd));
+    set('r-mesqtd', int(mesQtd) + ' cookies no mês');
+    set('r-lote', brl(pc * cd));
+
+    var totalQtd = mesQtd * nm;
+    set('h-qtd', int(totalQtd));
+    set('h-fat', brl(totalQtd * pc));
+    set('h-pes', int(totalQtd));
+    set('h-conv', int(totalQtd * 0.1));
+
+    var t = document.getElementById('tabela-cenarios');
+    while (t.rows.length > 1) { t.deleteRow(1); }
+    CENARIOS.forEach(function (q) {
+      var r = t.insertRow(-1);
+      r.innerHTML =
+        '<td class="num">' + q + '</td>' +
+        '<td>' + brl(unit * q) + '</td>' +
+        '<td class="dest">' + brl(unit * q * dm) + '</td>' +
+        '<td>' + brl(pc * q) + '</td>' +
+        '<td>' + int(q * dm) + ' cookies/m\u00eas</td>';
+    });
+  }
+
+  ['pv', 'pc', 'cd', 'dm', 'nm'].forEach(function (id) {
+    document.getElementById(id).addEventListener('input', render);
+  });
+  render();
+})();
+</script>
+</body>
+</html>
