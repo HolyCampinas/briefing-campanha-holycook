@@ -110,6 +110,7 @@
   <a href="#numeros">Números</a>
   <a href="#ranking">Ranking de ganhos</a>
   <a href="#indicacao">Indicação e prêmios</a>
+  <a href="#niveis">Níveis</a>
   <a href="#modelo">Modelo de venda</a>
   <a href="#kit">Kit</a>
   <a href="#operacao">Operação</a>
@@ -131,7 +132,7 @@
     <li><b>Alcance com CAC zero:</b> cada corrida é uma degustação paga. Gente que nunca ouviu falar da marca prova o cookie sem a gente gastar um centavo em mídia.</li>
     <li><b>Capilaridade sem ponto novo:</b> dezenas de "vitrines" circulando por Campinas, Piracicaba e Paulínia — sem aluguel, sem funcionário, sem obra.</li>
     <li><b>Volume de produção:</b> ocupa capacidade ociosa da cozinha e melhora a diluição do custo fixo, mesmo sem margem no produto em si.</li>
-    <li><b>Porta de entrada para a loja:</b> quem prova no carro é um cliente potencial das lojas e do delivery — desde que a embalagem leve ele até lá (ver <a href="#indicacao">§6</a> e <a href="#operacao">§9.4</a>).</li>
+    <li><b>Porta de entrada para a loja:</b> quem prova no carro é um cliente potencial das lojas e do delivery — desde que a embalagem leve ele até lá (ver <a href="#indicacao">§6</a> e <a href="#operacao">§10.4</a>).</li>
   </ul>
 
   <h3>Por que faz sentido para o motorista</h3>
@@ -336,11 +337,12 @@
   <div class="tablewrap">
     <table class="cron" id="tabela-ranking">
       <tr>
-        <th>Perfil</th><th>Cookies/dia</th><th>Cookies/mês</th>
-        <th>Margem da revenda</th><th>Bônus indicação</th><th>Total no mês</th><th>Com 1º lugar</th>
+        <th>Perfil</th><th>Cookies/dia</th><th>Cookies/mês</th><th>Nível</th><th>Ganho/cookie</th>
+        <th>Margem da revenda</th><th>Bônus</th><th>Total no mês</th><th>Com 1º lugar</th>
       </tr>
     </table>
   </div>
+  <div class="usotag">📌 Nível aplicado conforme o volume mensal (§7)</div>
   <div class="usotag">📌 Bônus e prêmios vêm do programa de indicação (§6)</div>
   <div class="usotag">📌 "Com 1º lugar" soma o prêmio do ranking mensal</div>
 
@@ -352,7 +354,7 @@
   <h2><span class="n">6</span> Programa de indicação e premiação <span class="status new">a validar</span></h2>
   <p class="lead">Além de vender, o motorista entrega um <b>voucher "compre 1, leve 2"</b> para o passageiro usar na loja. Cada voucher resgatado vira ponto para ele — e quem tiver mais pontos no período leva prêmio em dinheiro.</p>
 
-  <h3>9.1 Mecânica</h3>
+  <h3>10.1 Mecânica</h3>
   <div class="jornada">
     <div class="jstep">
       <div class="jnum">1</div>
@@ -386,7 +388,7 @@
   </div>
   <div class="callout ok">🔒 <b>Regra que protege o programa:</b> o ponto conta no <b>resgate</b>, nunca na entrega. Se contasse na entrega, o motorista maximizaria distribuindo panfleto no farol — e você pagaria por indicação que não virou cliente. Contando no resgate, ele só ganha quando alguém realmente foi à loja e comprou.</div>
 
-  <h3>9.2 Quanto custa</h3>
+  <h3>10.2 Quanto custa</h3>
   <div class="calc">
     <div class="grupo">
       <div class="gtit">Parâmetros do programa</div>
@@ -460,7 +462,7 @@
     </div>
   </div>
 
-  <h3>9.3 Custo por voucher resgatado</h3>
+  <h3>10.3 Custo por voucher resgatado</h3>
   <div class="tablewrap">
     <table class="cron custotab" id="tabela-voucher">
       <tr><th>Linha</th><th>Valor</th><th>Observação</th></tr>
@@ -471,7 +473,7 @@
 
   <div class="callout alert">⚠️ <b>O prêmio fixo é o ponto frágil.</b> Os R$ 1.050 do pódio saem do bolso independentemente de haver 10 ou 300 resgates no mês. Com poucos motoristas ou taxa de resgate baixa, o rateio do prêmio por cliente novo dispara e o programa fica no vermelho — teste isso baixando a taxa de resgate para 3% no simulador. <b>Solução:</b> só ligar o ranking com massa crítica, ou escalonar o prêmio pelo volume total (ex.: pódio de R$ 250/150/100 abaixo de 150 resgates no mês, e R$ 500/300/250 acima).</div>
 
-  <h3>9.4 Regras sugeridas do ranking</h3>
+  <h3>10.4 Regras sugeridas do ranking</h3>
   <ul class="el">
     <li><b>Período:</b> mensal, do dia 1 ao último dia. Ciclo curto o suficiente para o motorista sentir que dá para virar o jogo.</li>
     <li><b>Pontuação:</b> 1 ponto por voucher resgatado, registrado no caixa pelo código do motorista.</li>
@@ -482,8 +484,90 @@
   </ul>
 </div>
 
+<div class="box" id="niveis">
+  <h2><span class="n">7</span> Programa de níveis <span class="status new">a validar</span></h2>
+  <p class="lead">Quanto mais o motorista compra por mês, menor o preço de repasse — e maior o ganho dele por cookie. É a lógica de nível de programa de recompensa: o parceiro sobe de faixa e o benefício vem junto.</p>
+
+  <div class="callout alert">🚩 <b>O limite matemático do programa é rígido.</b> O desconto sai da contribuição de <b id="n-base">R$ 4,00</b> por cookie — que é a distância entre o repasse e o custo marginal. Abaixo do custo marginal (<b id="n-piso">R$ 6,00</b>) você deixa de "não ganhar" e passa a <b>pagar para vender</b>. Todo o desenho abaixo cabe dentro dessa folga.</div>
+
+  <h3>7.1 A escada</h3>
+  <div class="calc">
+    <div class="grupo">
+      <div class="gtit">Configuração</div>
+      <div class="fields">
+        <div class="field">
+          <label for="dg">Desconto por degrau (R$)</label>
+          <input type="number" id="dg" value="0.25" min="0" step="0.05">
+        </div>
+      </div>
+    </div>
+    <div id="n-flag" class="flag ok">✅ Todos os níveis ficam acima do custo marginal.</div>
+  </div>
+  <div class="tablewrap">
+    <table class="cron" id="tabela-niveis">
+      <tr>
+        <th>Nível</th><th>Cookies no mês</th><th>Repasse</th><th>Desconto</th>
+        <th>Ganho do motorista</th><th>Contribuição Holy Cook</th><th>Volume extra p/ se pagar</th>
+      </tr>
+    </table>
+  </div>
+  <div class="usotag">📌 O nível vale para o mês seguinte, definido pelo volume do mês anterior</div>
+
+  <h3>7.2 O teste que todo degrau precisa passar</h3>
+  <p>Descontar não é de graça: cada centavo de desconto sai da sua contribuição. Um degrau só se justifica se fizer o motorista vender <b>mais do que o suficiente para repor o que você abriu mão</b>.</p>
+  <div class="tablewrap">
+    <table class="cron" id="tabela-breakeven">
+      <tr><th>Desconto concedido</th><th>Contribuição restante</th><th>Volume extra necessário só para empatar</th></tr>
+    </table>
+  </div>
+  <div class="callout alert">⚠️ <b>É por isso que o desconto tem que ser pequeno.</b> Um desconto de R$ 2,00 por cookie exige que o motorista <b>dobre</b> o volume só para você ficar no mesmo lugar. Com degraus de R$ 0,25, o topo da escada pede cerca de +33% de volume — exigente, mas plausível para quem já está no nível mais alto.</div>
+
+  <h3>7.3 Nível não precisa ser só desconto</h3>
+  <p>A parte mais cara de um programa de níveis é o desconto; a parte que mais motiva costuma ser o status. Vale carregar os níveis altos com benefícios que custam pouco e pesam muito:</p>
+  <ul class="el">
+    <li><b>Prata:</b> desconto no repasse + nome no ranking semanal do grupo.</li>
+    <li><b>Ouro:</b> + prioridade na retirada (não pega fila) e reserva dos sabores que esgotam.</li>
+    <li><b>Diamante:</b> + bolsa térmica e expositor novo por conta da casa, e um cookie de cortesia por lote.</li>
+    <li><b>Black:</b> + aparecer nas redes da Holy Cook, camiseta da marca, convite para provar lançamento antes de todo mundo.</li>
+  </ul>
+  <div class="callout ok">💡 <b>Por que isso funciona:</b> prioridade na fila e acesso antecipado custam quase nada e são exatamente o tipo de benefício que o parceiro não quer perder. Status retém melhor que dinheiro — e não come sua contribuição.</div>
+
+  <h3>7.4 O degrau tem um efeito colateral conhecido</h3>
+  <p>Como o desconto vale para <b>todos</b> os cookies do mês, existe um ponto logo abaixo de cada faixa em que sua contribuição total cai ao subir de nível. Exemplo com degrau de R$ 0,25: um motorista com 199 cookies deixa <b>R$ 746,25</b>; com 200, sobe para Ouro e deixa <b>R$ 700,00</b>.</p>
+  <ul class="el">
+    <li><b>Por que não é grave aqui:</b> o nível é definido pelo mês anterior, então o motorista não consegue calibrar o volume para explorar a borda, e a queda é pequena perto do ganho de ter um parceiro subindo de faixa.</li>
+    <li><b>Se quiser eliminar de vez:</b> aplicar o desconto <b>só nas unidades acima de cada faixa</b>, como funciona a tabela do imposto de renda — os 100 primeiros a R$ 10,00, do 101 ao 200 a R$ 9,75, e assim por diante. Some o degrau, mas exige controlar a contagem dentro do mês.</li>
+  </ul>
+
+  <h3>7.5 Níveis sim, multinível não</h3>
+  <p>A escada acima <b>não é</b> marketing multinível — é faixa de volume, o mesmo mecanismo de milhagem aérea ou de programa de revendedor. A diferença está em uma coisa só: <b>de onde vem o ganho</b>.</p>
+  <div class="cols">
+    <div class="col">
+      <div class="tag rec">✅ Recomendado — níveis por volume</div>
+      <h4>O motorista ganha pelo que ele vende</h4>
+      <ul>
+        <li>Custo previsível e limitado pela sua contribuição.</li>
+        <li>Sem qualquer complicação jurídica ou de imagem.</li>
+        <li>Prêmia exatamente o comportamento que você quer: vender mais.</li>
+      </ul>
+    </div>
+    <div class="col">
+      <div class="tag alt">⛔ Evitar — comissão sobre a rede</div>
+      <h4>O motorista ganha sobre quem ele recrutou</h4>
+      <ul>
+        <li>Não cabe no orçamento: a comissão da rede sai da mesma folga por cookie, que já é pequena.</li>
+        <li>Desloca o esforço de vender cookie para recrutar gente.</li>
+        <li>Traz discussão de pirâmide e um passivo de imagem que uma marca de alimento não precisa carregar.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="callout ok">💡 <b>O substituto, que resolve 90% do que o multinível resolveria:</b> um <b>bônus único por motorista indicado</b> — algo como R$ 50, pagos quando o indicado atinge 100 cookies vendidos. É custo fixo, pago uma vez, sem cauda. Se cada parceiro trouxer um, você monta a rede a R$ 50 por cabeça, contra os <b id="n-contribmes">R$ 910,00</b> por mês de contribuição que um motorista no perfil "Dedicado" gera. O bônus se paga em dias.</div>
+
+  <div class="callout">📌 <b>Empilhamento:</b> o motorista pode acumular as três coisas — margem da revenda (maior conforme o nível), bônus por voucher resgatado (§6) e prêmio do ranking mensal. A tabela do §5 já mostra o total com o nível aplicado.</div>
+</div>
+
 <div class="box" id="modelo">
-  <h2><span class="n">7</span> Modelo de venda: à vista ou consignado</h2>
+  <h2><span class="n">8</span> Modelo de venda: à vista ou consignado</h2>
   <p>A decisão mais importante do projeto depois do preço. As duas opções:</p>
   <div class="cols">
     <div class="col">
@@ -511,7 +595,7 @@
 </div>
 
 <div class="box" id="kit">
-  <h2><span class="n">8</span> Kit do motorista parceiro</h2>
+  <h2><span class="n">9</span> Kit do motorista parceiro</h2>
   <p>O que o motorista precisa receber para a venda acontecer sem ele ter que explicar nada. Ele está dirigindo — a venda tem que se vender sozinha.</p>
   <ul class="el">
     <li><b>Expositor / caixa de transporte:</b> mantém o cookie apresentável e protegido do calor do carro. Precisa caber no banco do carona ou no console.</li>
@@ -519,22 +603,22 @@
     <li><b>QR de pagamento do motorista:</b> Pix dele, impresso e plastificado. Sem digitar chave, sem troco.</li>
     <li><b>Adesivo de vidro:</b> "Aqui tem Holy Cook" — mídia externa de graça, circulando pela cidade.</li>
     <li><b>Guia rápido (1 página):</b> como oferecer, como conservar, prazo de validade, como repor.</li>
-    <li><b>Embalagem individual com rótulo e QR:</b> item obrigatório — ver <a href="#operacao">§9</a> e <a href="#riscos">§12</a>.</li>
+    <li><b>Embalagem individual com rótulo e QR:</b> item obrigatório — ver <a href="#operacao">§10</a> e <a href="#riscos">§13</a>.</li>
   </ul>
   <div class="callout">🎨 <b>Depende de design:</b> plaquinha, adesivo e rótulo entram na mesma fila do designer que já atende o flyer da campanha. Vale avaliar se sai no mesmo pedido de gráfica, para diluir custo de produção.</div>
 </div>
 
 <div class="box" id="operacao">
-  <h2><span class="n">9</span> Operação e logística</h2>
+  <h2><span class="n">10</span> Operação e logística</h2>
 
-  <h3>9.1 Retirada e reposição</h3>
+  <h3>10.1 Retirada e reposição</h3>
   <ul class="el">
     <li>Retirada na loja da unidade mais próxima, em horário definido (sugestão: início da manhã, com o cookie do dia).</li>
     <li>Lotes pequenos e frequentes: melhor 10 cookies três vezes por semana do que 30 de uma vez.</li>
     <li>Aviso de reposição pelo grupo de WhatsApp dos parceiros.</li>
   </ul>
 
-  <h3>9.2 Validade e conservação</h3>
+  <h3>10.2 Validade e conservação</h3>
   <ul class="el">
     <li>Carro fechado no sol de Campinas passa de 50 °C. Cookie com recheio de Nutella derrete, deforma e a apresentação vai junto.</li>
     <li>Definir com a produção a <b>validade real</b> do cookie embalado e o comportamento dele no calor.</li>
@@ -542,21 +626,21 @@
     <li>Avaliar bolsa térmica no kit — pode ser a diferença entre o projeto funcionar e virar reclamação.</li>
   </ul>
 
-  <h3>9.3 Rotulagem e formalização</h3>
+  <h3>10.3 Rotulagem e formalização</h3>
   <ul class="el">
     <li>O cookie sai da loja embalado, com rótulo: denominação, ingredientes, alergênicos, lote, validade e CNPJ do fabricante.</li>
     <li>A venda da Holy Cook para o motorista é uma <b>venda para revenda</b> — precisa de definição fiscal (qual nota, qual regime).</li>
     <li>Validar com o contador e com a vigilância sanitária o enquadramento de um terceiro revendendo produto embalado da marca.</li>
   </ul>
 
-  <h3>9.4 Conversão para a loja</h3>
+  <h3>10.4 Conversão para a loja</h3>
   <ul class="el">
     <li>Toda embalagem leva um QR que abre o delivery ou o mapa das três unidades.</li>
     <li>Sugestão: cupom de primeira compra atrelado ao QR — assim dá para <b>medir</b> quantos passageiros viraram clientes.</li>
     <li>É a única forma de provar o retorno de um projeto que, por desenho, não tem margem no produto.</li>
   </ul>
 
-  <h3>9.5 Controle</h3>
+  <h3>10.5 Controle</h3>
   <ul class="el">
     <li>Planilha simples: motorista, data, quantidade retirada, valor pago, unidade.</li>
     <li>Métrica-chave: <b>quantos motoristas repõem</b> (quem repõe está vendendo) e quantos somem depois do primeiro lote.</li>
@@ -565,7 +649,7 @@
 </div>
 
 <div class="box" id="recrutamento">
-  <h2><span class="n">10</span> Recrutamento de motoristas</h2>
+  <h2><span class="n">11</span> Recrutamento de motoristas</h2>
   <p>Onde encontrar os primeiros parceiros, do mais barato para o mais caro:</p>
   <ul class="el">
     <li><b>Nos próprios clientes:</b> perguntar no balcão e no delivery quem é motorista de app. Já conhece o produto, já gosta — é o melhor parceiro possível.</li>
@@ -578,7 +662,7 @@
 </div>
 
 <div class="box" id="regras">
-  <h2><span class="n">11</span> Regras do parceiro</h2>
+  <h2><span class="n">12</span> Regras do parceiro</h2>
   <p>Pouquíssimas regras, mas inegociáveis — são elas que protegem a marca dentro de um carro que não é nosso.</p>
   <ul class="el">
     <li><b>Preço fixo:</b> vende exatamente pelo preço de loja. Nem mais caro (o passageiro se sente enganado), nem mais barato (canibaliza a loja e desvaloriza o produto).</li>
@@ -592,7 +676,7 @@
 </div>
 
 <div class="box" id="riscos">
-  <h2><span class="n">12</span> Riscos e pontos de atenção</h2>
+  <h2><span class="n">13</span> Riscos e pontos de atenção</h2>
   <div class="tablewrap">
     <table class="cron">
       <tr><th>Risco</th><th>Impacto</th><th>Como reduzir</th></tr>
@@ -627,6 +711,16 @@
         <td class="dest">Alinhar com contador antes do piloto, não depois</td>
       </tr>
       <tr>
+        <td>Desconto de nível não gera volume extra</td>
+        <td>Contribuição cai sem contrapartida — desconto virou custo puro</td>
+        <td class="dest">Degrau pequeno + revisar cada faixa contra o teste do §7.2</td>
+      </tr>
+      <tr>
+        <td>Comissão sobre a rede de indicados</td>
+        <td>Custo em cascata sobre uma folga pequena + risco de imagem</td>
+        <td class="dest">Bônus único por motorista indicado, sem cauda recorrente</td>
+      </tr>
+      <tr>
         <td>Voucher resgatado sem indicação real</td>
         <td>Você paga bônus e prêmio por cliente que já era seu</td>
         <td class="dest">Voucher numerado por motorista e registro do código no caixa</td>
@@ -646,7 +740,7 @@
 </div>
 
 <div class="box" id="piloto">
-  <h2><span class="n">13</span> Piloto sugerido</h2>
+  <h2><span class="n">14</span> Piloto sugerido</h2>
   <p>Antes de montar operação, testar a premissa com o menor custo possível: <b>o passageiro compra cookie dentro do carro?</b></p>
   <div class="tablewrap">
     <table class="cron">
@@ -665,11 +759,11 @@
 </div>
 
 <div class="box" id="decisoes">
-  <h2><span class="n">14</span> Decisões em aberto</h2>
+  <h2><span class="n">15</span> Decisões em aberto</h2>
   <p>O que precisa de definição sua antes do briefing virar execução:</p>
   <ul class="el">
     <li><b>Preço de repasse:</b> qual o CMV real do cookie? O valor de R$ 10,00 cobre ingredientes, embalagem, mão de obra e perda — ou está abaixo?</li>
-    <li><b>À vista ou consignado?</b> (ver <a href="#modelo">§7</a> — recomendação: à vista, com o 1º lote consignado).</li>
+    <li><b>À vista ou consignado?</b> (ver <a href="#modelo">§8</a> — recomendação: à vista, com o 1º lote consignado).</li>
     <li><b>Quais sabores entram?</b> Só os que aguentam calor e transporte, ou o catálogo inteiro?</li>
     <li><b>Quantos motoristas no piloto</b> e em qual unidade?</li>
     <li><b>Quem gerencia?</b> Cadastro, grupo de WhatsApp, reposição e planilha precisam de um dono.</li>
@@ -681,6 +775,11 @@
     <li><b>Piso para concorrer ao prêmio</b> — quantos resgates no mínimo?</li>
     <li><b>Bônus em dinheiro ou em crédito de lote?</b> Crédito custa o mesmo e volta como venda.</li>
     <li><b>Quem registra o resgate no caixa</b> e como o código do motorista é lido sem travar a fila?</li>
+    <li><b>Os níveis entram já no piloto ou só depois?</b> Sugestão: piloto sem níveis, para medir o volume natural — sem essa base você não tem como saber se o desconto gerou volume ou só custou dinheiro.</li>
+    <li><b>Degrau de R$ 0,25 motiva?</b> É o que cabe no orçamento, mas precisa ser testado com os próprios motoristas antes de virar promessa.</li>
+    <li><b>Desconto retroativo (nível do mês anterior) ou incremental por faixa?</b> Ver o degrau de borda em <a href="#niveis">§7.4</a>.</li>
+    <li><b>Quais benefícios não-financeiros</b> entram em cada nível (prioridade na retirada, bolsa térmica, aparecer nas redes)?</li>
+    <li><b>Bônus por motorista indicado:</b> vale os R$ 50? Qual o gatilho de pagamento — cadastro, 1ª retirada ou 100 cookies vendidos?</li>
   </ul>
 </div>
 
@@ -716,6 +815,21 @@
     });
   };
   var td = function (v, cls) { return '<td' + (cls ? ' class="' + cls + '"' : '') + '>' + v + '</td>'; };
+
+  var NIVEIS = [
+    ['🥉 Bronze',   0,   99],
+    ['🥈 Prata',    100, 199],
+    ['🥇 Ouro',     200, 349],
+    ['💎 Diamante', 350, 499],
+    ['👑 Black',    500, null]
+  ];
+  var DESCONTOS_TESTE = [0.25, 0.50, 0.75, 1.00, 1.50, 2.00];
+  var nivelDe = function (qtd) {
+    for (var k = NIVEIS.length - 1; k >= 0; k--) {
+      if (qtd >= NIVEIS[k][1]) { return k; }
+    }
+    return 0;
+  };
 
   var PERFIS = [
     [3,  'Testando'],
@@ -829,13 +943,66 @@
         '</b>. Ou aumenta o volume, ou reduz o pódio.';
     }
 
-    // --- ranking de ganhos ---
+    // --- programa de niveis ---
+    var dg = num('dg');
+    var repasseNivel = function (k) { return pc - dg * k; };
+    var extraTxt = function (d) {
+      var rest = contrib - d;
+      return rest > 0 ? '+' + Math.round((contrib / rest - 1) * 100) + '%' : 'nunca se paga';
+    };
+
+    set('n-base', brl(contrib));
+    set('n-piso', brl(custoMarg));
+
+    fillTable('tabela-niveis', NIVEIS.map(function (nv, k) {
+      var rp = repasseNivel(k), desc = dg * k, cNv = rp - custoMarg;
+      var faixa = nv[2] === null ? int(nv[1]) + ' ou mais' : (k === 0 ? 'até ' + int(nv[2]) : int(nv[1]) + ' a ' + int(nv[2]));
+      return [
+        td('<b>' + nv[0] + '</b>'),
+        td(faixa),
+        td(brl(rp)),
+        td(k === 0 ? '—' : '− ' + brl(desc)),
+        td(brl(pv - rp), 'dest'),
+        td(brl(cNv)),
+        td(k === 0 ? '—' : extraTxt(desc))
+      ];
+    }));
+
+    var pisoOk = repasseNivel(NIVEIS.length - 1) >= custoMarg;
+    var nflag = document.getElementById('n-flag');
+    if (pisoOk) {
+      nflag.className = 'flag ok';
+      nflag.textContent = '✅ Todos os níveis ficam acima do custo marginal. No topo da escada ainda sobram ' +
+        brl(repasseNivel(NIVEIS.length - 1) - custoMarg) + ' de contribuição por cookie.';
+    } else {
+      nflag.className = 'flag bad';
+      nflag.textContent = '⚠️ Degrau alto demais: no nível mais alto o repasse cai ' +
+        brl(custoMarg - repasseNivel(NIVEIS.length - 1)) + ' ABAIXO do custo marginal — cada cookie sai do seu caixa.';
+    }
+
+    fillTable('tabela-breakeven', DESCONTOS_TESTE.map(function (d) {
+      var rest = contrib - d;
+      return [
+        td('− ' + brl(d)),
+        td(brl(rest), rest <= 0 ? 'dest' : ''),
+        td('<b>' + extraTxt(d) + '</b>')
+      ];
+    }));
+
+    // --- ranking de ganhos, ja com o nivel aplicado ---
+    var refMes = 10 * dm;
+    set('n-contribmes', brl(refMes * (repasseNivel(nivelDe(refMes)) - custoMarg)));
+
     fillTable('tabela-ranking', PERFIS.map(function (perf) {
-      var q = perf[0], mes = q * dm, marg = margMot * mes, bon = mes * tx * bn;
+      var q = perf[0], mes = q * dm;
+      var k = nivelDe(mes), ganho = pv - repasseNivel(k);
+      var marg = ganho * mes, bon = mes * tx * bn;
       return [
         td('<b>' + perf[1] + '</b>'),
         td(int(q), 'num'),
         td(int(mes)),
+        td(NIVEIS[k][0]),
+        td(brl(ganho)),
         td(brl(marg)),
         td(brl(bon)),
         td(brl(marg + bon), 'dest'),
@@ -844,7 +1011,7 @@
     }));
   }
 
-  ['ing', 'emb', 'mo', 'pv', 'pc', 'cd', 'dm', 'nm', 'tx', 'bn', 'p1', 'p2', 'p3'].forEach(function (id) {
+  ['ing', 'emb', 'mo', 'pv', 'pc', 'cd', 'dm', 'nm', 'tx', 'bn', 'p1', 'p2', 'p3', 'dg'].forEach(function (id) {
     document.getElementById(id).addEventListener('input', render);
   });
   render();
